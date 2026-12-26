@@ -1,186 +1,718 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pizza Viza Hut — Queen Road, Sargodha | Demo Website</title>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pizza Viza Hut — Queen Road, Sargodha | Order Online</title>
+<meta name="description" content="Pizza Viza Hut, Queen Road Alif Chowk Shaheen Park Sargodha. Pizzas from Rs. 350, zinger burgers, shawarma, wings, pasta and family deals. Home delivery in 45 minutes.">
 <style>
-*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Arial,sans-serif}body{background:#fff8f0;color:#241611}
-a{color:inherit;text-decoration:none}button{cursor:pointer;border:0}
-.demo{background:#111;color:#fff;text-align:center;padding:9px 12px;font-size:13px;font-weight:700;position:sticky;top:0;z-index:60}
-.demo a{color:#ffd166;text-decoration:underline}
-.wrap{max-width:1120px;margin:auto;padding:0 16px}
-header{background:#fff;box-shadow:0 2px 18px #0001;position:sticky;top:37px;z-index:50}
-.nav{display:flex;align-items:center;gap:14px;padding:10px 0}.nav img{width:74px;height:52px;object-fit:cover;border-radius:12px}
-.brand b{font-size:22px;color:#b91c1c}.brand span{display:block;font-size:12px;color:#777}
-.nav nav{margin-left:auto;display:flex;gap:18px;font-weight:700;font-size:14px}
-.call{background:#b91c1c;color:#fff;padding:11px 16px;border-radius:999px;font-weight:800}
-.hero{background:linear-gradient(120deg,#1a0b06,#7f1d1d 55%,#ea580c);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:44px 16px}
-.badge{display:inline-block;background:#facc15;color:#111;padding:7px 12px;border-radius:999px;font-weight:900}
-h1{font-size:52px;line-height:1.02;margin:16px 0}h1 em{color:#facc15;font-style:normal}
-.hero p{font-size:18px;opacity:.92;line-height:1.6}
-.cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.btn{background:#facc15;color:#111;padding:14px 22px;border-radius:999px;font-weight:900}
-.btn.ghost{background:#ffffff22;color:#fff;border:1px solid #fff6}
-.hero img{width:100%;border-radius:28px;box-shadow:0 24px 60px #0008;aspect-ratio:4/3;object-fit:cover}
-.stats{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}.stats b{font-size:24px;display:block}.stats span{font-size:12px;opacity:.85}
-section{padding:46px 0}h2{font-size:34px;color:#7f1d1d}.sub{color:#777;margin:8px 0 22px}
-.cats{display:flex;gap:10px;overflow:auto;padding-bottom:8px}
-.cat{white-space:nowrap;background:#fff;border:2px solid #fee2e2;padding:12px 18px;border-radius:999px;font-weight:800}
-.cat.on{background:#b91c1c;color:#fff;border-color:#b91c1c}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #7f1d1d14;transition:.25s}.card:hover{transform:translateY(-4px)}
-.card img{width:100%;height:160px;object-fit:cover}.card .b{padding:16px}.card h3{font-size:18px}.card p{color:#777;font-size:13px;line-height:1.5;margin:7px 0;min-height:38px}
-.price{font-weight:900;color:#b91c1c;font-size:19px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.add{background:#b91c1c;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800}
-.deals{background:#1a0b06;color:#fff}.deals h2{color:#facc15}.deals .sub{color:#ddd}
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.box{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 28px #0001}.box b{color:#b91c1c}
-footer{background:#111;color:#ddd;padding:36px 0 110px}footer b{color:#fff}
-.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;background:#111;color:#fff;border-radius:999px;display:flex;gap:4px;padding:8px;z-index:70;box-shadow:0 14px 40px #0005}
-.bottom button{background:transparent;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800}.bottom .cartb{background:#facc15;color:#111}
-.drawer{position:fixed;inset:0;background:#0008;z-index:80;display:none}.drawer.open{display:block}
-.panel{position:absolute;right:0;top:0;height:100%;width:min(440px,94vw);background:#fff;overflow:auto;padding:22px}
-.panel h3{font-size:24px;margin-bottom:14px}.x{float:right;background:#fee2e2;width:38px;height:38px;border-radius:50%;font-weight:900}
-.ci{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
-.qty button{width:28px;height:28px;border-radius:50%;background:#fee2e2;font-weight:900}
-input,textarea,select{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:12px;margin:7px 0 12px;font-size:15px}
-label{font-weight:800;font-size:13px}.order{width:100%;background:#128c4a;color:#fff;padding:16px;border-radius:14px;font-weight:900;font-size:16px}
-.modal{position:fixed;inset:0;background:#000a;z-index:90;display:none;place-items:center;padding:16px}.modal.open{display:grid}
-.mbox{background:#fff;border-radius:24px;max-width:520px;width:100%;overflow:hidden;max-height:92vh;overflow-y:auto}
-.mbox img{width:100%;height:240px;object-fit:cover}.mbox .b{padding:22px}
-.size{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.size button{padding:10px 14px;border-radius:999px;background:#fff1f2;font-weight:800;border:2px solid #fecdd3}
-.size button.on{background:#b91c1c;color:#fff}
-.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:999px;z-index:99;display:none;font-weight:800}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding:30px 16px}h1{font-size:40px}.nav nav{display:none}header{top:55px}.brand b{font-size:18px}}
-</style></head><body>
-<div class="demo">DEMO WEBSITE — Final version will be on your own domain &nbsp;|&nbsp; <a href="https://wa.me/923114033546" target="_blank">Create Your Website: 0311 4033546</a></div>
-<header><div class="wrap nav"><img src="logo.jpg" alt="Pizza Viza Hut logo"><div class="brand"><b>Pizza Viza Hut</b><span>Unique Name in the Pizza World · Sargodha</span></div>
-<nav><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#visit">Visit Us</a><a href="#myorders">My Orders</a></nav>
-<a class="call" href="tel:+923006556940">Call / WhatsApp</a></div></header>
+:root{--ink:#1c1008;--dark:#140b06;--red:#c81e1e;--red2:#8f1212;--amber:#f5b301;--cream:#fff7ec;--paper:#fffdf9;--mut:#7a6a5e;--line:#f0e2d2;--green:#128c4a;--r:20px;--sh:0 14px 38px rgba(80,30,0,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--ink);padding-bottom:104px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.fill{fill:currentColor;stroke:none}
 
-<div class="hero"><div class="wrap"><div>
-<span class="badge">FLAT 50% OFF — 2026</span>
-<h1>Hot, loaded &amp; <em>unbreakably tasty</em> pizza, delivered in 45 minutes.</h1>
-<p>Queen Road Branch Family Hall, Alif Chowk Shaheen Park, Sargodha. Pizzas from Rs. 350, zinger burgers, shawarma, wings, pasta and family deals — order online, we confirm on WhatsApp.</p>
-<div class="cta"><a class="btn" href="#menu">Order Now</a><a class="btn ghost" href="#deals">See Family Deals</a></div>
-<div class="stats"><div><b>45 min</b><span>Home delivery</span></div><div><b>Rs. 350</b><span>Pizza starting</span></div><div><b>50% OFF</b><span>Flat — 2026</span></div><div><b>Family Hall</b><span>Queen Road branch</span></div></div>
-</div><img src="images/hero-pizza.jpg" alt="Pizza Viza Hut pizza"></div></div>
+/* demo banner */
+.demo{background:#0d0704;color:#ffe9c4;text-align:center;padding:9px 14px;font-size:12.5px;font-weight:700;letter-spacing:.02em;position:relative;z-index:70}
+.demo a{color:var(--amber);text-decoration:underline;text-underline-offset:3px}
+.demo b{color:#fff;background:var(--red);padding:2px 9px;border-radius:999px;margin-right:8px;letter-spacing:.14em;font-size:11px}
 
-<section id="menu"><div class="wrap"><h2>Our Menu</h2><p class="sub">Tap any item for full detail, choose your size, add to cart. All prices are our real menu prices.</p>
-<div class="cats" id="cats"></div><div class="grid" id="grid" style="margin-top:18px"></div></div></section>
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(255,253,249,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}
+/* CSS-designed brand logo — no image, no screenshot */
+.logo{display:flex;align-items:center;gap:11px;min-width:0}
+.logo-mark{width:52px;height:52px;flex:none;border-radius:16px;background:radial-gradient(circle at 32% 28%,#e8452c,var(--red) 58%,var(--red2));display:grid;place-items:center;box-shadow:0 10px 24px rgba(200,30,30,.35),inset 0 0 0 2px rgba(255,255,255,.25);position:relative;overflow:hidden}
+.logo-mark::after{content:"";position:absolute;inset:auto -12px -20px auto;width:34px;height:34px;border-radius:50%;background:rgba(245,179,1,.35)}
+.logo-mark svg{width:32px;height:32px;color:#fff;position:relative;z-index:1}
+.logo-name{line-height:1.05}
+.logo-name b{font-size:21px;font-weight:900;letter-spacing:-.02em;color:var(--dark);white-space:nowrap}
+.logo-name b span{color:var(--red)}
+.logo-name small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.22em;color:var(--amber);text-transform:uppercase;margin-top:3px}
+.nav nav{margin-left:auto;display:flex;gap:26px;font-weight:750;font-size:14.5px}
+.nav nav a{padding:6px 0;position:relative}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:3px;background:var(--amber);transition:.25s}
+.nav nav a:hover::after{width:100%}
+.callbtn{margin-left:8px;display:flex;align-items:center;gap:9px;background:var(--dark);color:#fff;padding:11px 18px;border-radius:999px;font-weight:850;font-size:14px;box-shadow:0 10px 24px rgba(20,11,6,.28);transition:.2s}
+.callbtn:hover{background:var(--red);transform:translateY(-1px)}
+.callbtn .ic{width:18px;height:18px;color:var(--amber)}
 
-<section class="deals" id="deals"><div class="wrap"><h2>Family Deals</h2><p class="sub">Student, Special, Zinger, Golden and Big deals — built for families and friends.</p>
-<div class="grid" id="dealGrid"></div></div></section>
+/* hero */
+.hero{position:relative;background:var(--dark);color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,7,4,.94) 8%,rgba(13,7,4,.72) 48%,rgba(13,7,4,.18)),linear-gradient(0deg,rgba(13,7,4,.85),transparent 45%)}
+.hero-in{position:relative;z-index:2;padding:74px 0 62px;max-width:680px}
+.offer{display:inline-flex;align-items:center;gap:9px;background:var(--amber);color:#201304;font-weight:950;padding:9px 16px;border-radius:999px;font-size:13.5px;letter-spacing:.04em;box-shadow:0 12px 30px rgba(245,179,1,.35)}
+.offer .ic{width:17px;height:17px}
+h1{font-size:clamp(42px,7vw,72px);line-height:.98;letter-spacing:-.03em;font-weight:950;margin:22px 0 18px}
+h1 em{font-style:normal;color:var(--amber)}
+.hero p{font-size:17.5px;line-height:1.65;color:#f3e4d3;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:900;font-size:15.5px;transition:.2s}
+.btn .ic{width:19px;height:19px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 16px 34px rgba(200,30,30,.42)}
+.btn-red:hover{background:#a81616;transform:translateY(-2px)}
+.btn-glass{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(8px)}
+.btn-glass:hover{background:rgba(255,255,255,.22)}
+.stats{display:flex;gap:0;margin-top:42px;flex-wrap:wrap}
+.stat{padding:0 26px;border-left:1px solid rgba(255,255,255,.22)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{display:block;font-size:27px;font-weight:950;color:#fff}
+.stat b span{color:var(--amber)}
+.stat small{font-size:11.5px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#d8c3ab}
+.marquee{background:var(--red);color:#fff;overflow:hidden;padding:13px 0;transform:rotate(-.4deg) scale(1.02);margin-top:-8px;position:relative;z-index:3;box-shadow:0 14px 30px rgba(143,18,18,.3)}
+.marquee-track{display:flex;gap:44px;white-space:nowrap;font-weight:900;letter-spacing:.1em;font-size:13.5px;text-transform:uppercase;animation:mq 26s linear infinite;width:max-content}
+.marquee-track span{display:flex;align-items:center;gap:44px}
+.marquee i{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-<section id="visit"><div class="wrap"><h2>Visit Us</h2><p class="sub">Dine in with family, or get it delivered hot at home.</p>
-<div class="info">
-<div class="box"><b>Address</b><p>Queen Road Branch Family Hall<br>Alif Chowk, Shaheen Park, Sargodha</p></div>
-<div class="box"><b>Order / WhatsApp</b><p>Cell &amp; WhatsApp: 0300-6556940<br>Tel: 048-3740740 · 048-3741140</p></div>
-<div class="box"><b>Home Delivery</b><p>Just 45 minutes. Order online here or call us — fresh and hot at your door.</p></div>
-<div class="box"><b>For Complaints</b><p>Call &amp; WhatsApp: 0322-7745940<br>Your feedback makes us better.</p></div>
-</div></div></section>
+/* sections */
+section{padding:66px 0 10px}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-weight:950;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.kicker::before{content:"";width:30px;height:3px;border-radius:3px;background:var(--amber)}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:950;letter-spacing:-.025em;line-height:1.05;margin:12px 0 10px}
+.sub{color:var(--mut);font-size:16px;line-height:1.6;max-width:640px}
+.head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px;box-shadow:var(--sh);min-width:min(340px,100%)}
+.search .ic{color:var(--red);width:19px;height:19px}
+.search input{border:0;outline:0;font:inherit;font-size:15px;width:100%;background:none;color:var(--ink)}
+.cats{display:flex;gap:11px;overflow-x:auto;padding:26px 2px 10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{display:flex;align-items:center;gap:10px;white-space:nowrap;background:#fff;border:1.5px solid var(--line);padding:11px 19px 11px 13px;border-radius:999px;font-weight:850;font-size:14.5px;transition:.2s;box-shadow:0 6px 18px rgba(80,30,0,.06)}
+.cat .cat-ic{width:34px;height:34px;border-radius:50%;background:#fff0dc;color:var(--red);display:grid;place-items:center;transition:.2s}
+.cat .cat-ic .ic{width:19px;height:19px}
+.cat:hover{transform:translateY(-2px);border-color:#f3cf9a}
+.cat.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.cat.on .cat-ic{background:var(--amber);color:#201304}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:20px;margin-top:22px}
+.card{background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:1px solid #f6e8d6;transition:.28s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(80,30,0,.18)}
+.card-img{position:relative;overflow:hidden;aspect-ratio:16/10.5}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover .card-img img{transform:scale(1.07)}
+.tag{position:absolute;top:13px;left:13px;background:rgba(13,7,4,.78);color:#ffd98a;backdrop-filter:blur(6px);font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.off{position:absolute;top:13px;right:13px;background:var(--amber);color:#201304;font-size:11.5px;font-weight:950;padding:6px 11px;border-radius:999px}
+.card-b{padding:18px;display:flex;flex-direction:column;flex:1}
+.card-b h3{font-size:18.5px;font-weight:900;letter-spacing:-.01em}
+.card-b p{color:var(--mut);font-size:13.5px;line-height:1.55;margin:7px 0 15px;flex:1}
+.card-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{line-height:1.1}
+.price small{display:block;font-size:10.5px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.price b{font-size:21px;font-weight:950;color:var(--red)}
+.add{display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:12px 19px;border-radius:999px;font-weight:900;font-size:14px;box-shadow:0 10px 22px rgba(200,30,30,.3);transition:.2s}
+.add .ic{width:16px;height:16px}
+.add:hover{background:var(--dark)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:44px 10px;font-weight:700}
 
-<section id="myorders"><div class="wrap"><h2>My Orders</h2><p class="sub">Your orders on this phone, with live status from the restaurant.</p><div id="orders"></div></div></section>
+/* deals */
+.deals{background:radial-gradient(900px 480px at 85% -10%,#5c1a08,transparent),var(--dark);color:#fff;margin-top:66px;padding:70px 0 76px;border-radius:44px 44px 0 0}
+.deals h2{color:#fff}.deals h2 em{font-style:normal;color:var(--amber)}
+.deals .sub{color:#d8c3ab}
+.deals .card{background:#221309;border-color:#3a2110;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.deals .card-b h3{color:#fff}.deals .card-b p{color:#cbb49c}
+.deals .price b{color:var(--amber)}.deals .price small{color:#a98d72}
 
-<footer><div class="wrap"><b>Pizza Viza Hut</b> — Unique Name in the Pizza World<br>
-Queen Road, Alif Chowk, Shaheen Park, Sargodha · 0300-6556940 · 048-3740740<br><br>
-<span style="opacity:.7">Demo website preview. Final website will carry your own domain, full menu photos and online ordering.</span></div></footer>
+/* how / why */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:18px;margin-top:30px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.step::before{content:attr(data-n);position:absolute;right:14px;top:2px;font-size:64px;font-weight:950;color:#fdf0dc;line-height:1}
+.step-ic{width:54px;height:54px;border-radius:17px;background:linear-gradient(140deg,#e8452c,var(--red2));color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px rgba(200,30,30,.32);position:relative}
+.step-ic .ic{width:26px;height:26px}
+.step h3{font-size:18px;font-weight:900;margin:17px 0 8px;position:relative}
+.step p{color:var(--mut);font-size:14px;line-height:1.6;position:relative}
+.gallery{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;margin-top:30px}
+.gallery figure{border-radius:var(--r);overflow:hidden;position:relative;min-height:230px;box-shadow:var(--sh)}
+.gallery figure:first-child{grid-row:span 2;min-height:476px}
+.gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 17px;background:linear-gradient(transparent,rgba(10,5,2,.88));color:#fff;font-weight:900;font-size:16px}
+.gallery figcaption small{display:block;font-weight:650;color:#e8d2b6;font-size:12.5px;margin-top:3px}
 
-<div class="bottom"><button onclick="scrollToId('menu')">Menu</button><button onclick="scrollToId('deals')">Deals</button><button class="cartb" onclick="openCart()">Cart (<span id="cc">0</span>) · Rs. <span id="ct">0</span></button><button onclick="scrollToId('myorders')">Orders</button></div>
+/* visit + faq */
+.visit-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:30px}
+.map-card{border-radius:var(--r);overflow:hidden;position:relative;min-height:380px;box-shadow:var(--sh)}
+.map-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.map-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,5,2,.9),transparent 58%)}
+.map-pin{position:absolute;z-index:2;left:50%;top:40%;transform:translate(-50%,-100%);width:58px;height:58px;border-radius:50% 50% 50% 6px;rotate:-45deg;background:var(--red);display:grid;place-items:center;box-shadow:0 18px 36px rgba(0,0,0,.45);animation:bob 2.2s ease-in-out infinite}
+.map-pin .ic{rotate:45deg;color:#fff;width:27px;height:27px}
+@keyframes bob{50%{transform:translate(-50%,-112%)}}
+.map-info{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:24px;color:#fff}
+.map-info b{font-size:21px;font-weight:950}
+.map-info p{color:#e8d2b6;font-size:14px;line-height:1.55;margin-top:5px}
+.info-list{display:grid;gap:14px}
+.info{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:21px;box-shadow:var(--sh);align-items:flex-start}
+.info-ic{width:50px;height:50px;flex:none;border-radius:15px;background:#fff0dc;color:var(--red);display:grid;place-items:center}
+.info-ic .ic{width:24px;height:24px}
+.info b{font-size:16px;font-weight:900}
+.info p{color:var(--mut);font-size:14px;line-height:1.6;margin-top:4px}
+.info a{color:var(--red);font-weight:850}
+.faq{margin-top:28px;display:grid;gap:12px;max-width:860px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 8px 22px rgba(80,30,0,.06)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:19px 22px;font-weight:900;font-size:15.5px}
+.faq-q .ic{color:var(--red);transition:.3s}
+.faq-item.open .faq-q .ic{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 22px 20px;color:var(--mut);line-height:1.65;font-size:14.5px}
 
-<div class="drawer" id="drawer"><div class="panel"><button class="x" onclick="closeCart()">✕</button><h3>Your Cart &amp; Checkout</h3>
+/* orders */
+.order-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh);margin-top:16px}
+.order-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.order-top b{font-size:17px;font-weight:950}
+.status{background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:950;letter-spacing:.1em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.status.approved{background:#dcfce7;color:#166534}.status.processing{background:#dbeafe;color:#1e40af}
+.track{display:flex;align-items:center;margin:20px 0 6px}
+.track-step{flex:1;text-align:center;position:relative;font-size:11px;font-weight:850;color:#c4ae97;text-transform:uppercase;letter-spacing:.06em}
+.track-step::before{content:"";display:block;width:17px;height:17px;margin:0 auto 8px;border-radius:50%;background:#ead9c4;position:relative;z-index:1}
+.track-step::after{content:"";position:absolute;top:8px;left:-50%;width:100%;height:3px;background:#ead9c4}
+.track-step:first-child::after{display:none}
+.track-step.done{color:var(--red)}
+.track-step.done::before{background:var(--red);box-shadow:0 0 0 5px #fde3e3}
+.track-step.done::after{background:var(--red)}
+.order-items{color:var(--mut);font-size:14px;line-height:1.6;margin-top:12px}
+.order-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--mut)}
+.order-foot b{color:var(--ink);font-size:17px}
+
+footer{background:var(--dark);color:#cbb49c;margin-top:76px;padding:58px 0 40px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:38px}
+.foot .logo-name b{color:#fff}
+.foot p{font-size:14px;line-height:1.7;margin-top:15px;max-width:340px}
+.foot h4{color:#fff;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:17px}
+.foot li{list-style:none;margin-bottom:11px;font-size:14.5px}
+.foot a:hover{color:var(--amber)}
+.copy{border-top:1px solid #33200f;margin-top:42px;padding-top:22px;font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8d745c}
+
+/* ===== BOTTOM FIXED BAR — CSS/SVG icons only, NO text labels ===== */
+.bottombar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;gap:6px;background:rgba(20,11,6,.94);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px;box-shadow:0 24px 54px rgba(20,11,6,.5)}
+.bb-btn{position:relative;width:58px;height:52px;border-radius:999px;display:grid;place-items:center;color:#d8c3ab;transition:.22s}
+.bb-btn .ic{width:26px;height:26px}
+.bb-btn:hover{color:#fff;transform:translateY(-2px)}
+.bb-btn.on{background:rgba(255,255,255,.12);color:#fff}
+.bb-btn.on::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.bb-cart{width:66px;height:58px;background:linear-gradient(145deg,#e8452c,var(--red2));color:#fff;box-shadow:0 14px 30px rgba(200,30,30,.5)}
+.bb-cart:hover{color:#fff}
+.bb-cart.on{background:linear-gradient(145deg,#e8452c,var(--red2))}
+.bb-cart.on::after{background:#fff}
+.bb-badge{position:absolute;top:3px;right:5px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:var(--amber);color:#201304;font-size:11.5px;font-weight:950;display:grid;place-items:center;border:2px solid var(--dark);transform:scale(0);transition:.22s}
+.bb-badge.show{transform:scale(1)}
+.bb-badge.pop{animation:pop .35s ease}
+@keyframes pop{45%{transform:scale(1.45)}}
+
+/* cart drawer + detail modal */
+.overlay{position:fixed;inset:0;background:rgba(13,7,4,.66);backdrop-filter:blur(5px);z-index:90;opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(460px,96vw);background:var(--paper);transform:translateX(105%);transition:.38s cubic-bezier(.32,.72,.24,1);display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(0,0,0,.35)}
+.overlay.open .drawer{transform:none}
+.drawer-head{display:flex;align-items:center;gap:13px;padding:21px 22px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:21px;font-weight:950;flex:1}
+.xbtn{width:40px;height:40px;flex:none;border-radius:50%;background:#fff0dc;color:var(--red);display:grid;place-items:center;transition:.2s}
+.xbtn:hover{background:var(--red);color:#fff;transform:rotate(90deg)}
+.xbtn .ic{width:19px;height:19px}
+.drawer-body{overflow-y:auto;padding:20px 22px;flex:1}
+.ci{display:flex;gap:14px;padding:15px 0;border-bottom:1px dashed var(--line);align-items:center}
+.ci img{width:66px;height:56px;border-radius:13px;object-fit:cover;flex:none}
+.ci-main{flex:1;min-width:0}
+.ci-main b{font-size:15px;font-weight:900;display:block}
+.ci-main small{color:var(--mut);font-size:12.5px}
+.qty{display:flex;align-items:center;gap:11px;font-weight:950}
+.qty button{width:31px;height:31px;border-radius:50%;background:#fff0dc;color:var(--red);display:grid;place-items:center;transition:.15s}
+.qty button:hover{background:var(--red);color:#fff}
+.qty .ic{width:15px;height:15px}
+.ci-price{font-weight:950;color:var(--red);white-space:nowrap}
+.cart-empty{text-align:center;padding:38px 8px;color:var(--mut)}
+.cart-empty .big-ic{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:#fff0dc;color:var(--red);display:grid;place-items:center}
+.cart-empty .big-ic .ic{width:36px;height:36px}
+.bill{background:#fff7ec;border:1px dashed #eccfa5;border-radius:16px;padding:17px;margin:19px 0}
+.bill-row{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:8px}
+.bill-row.total{font-size:18px;font-weight:950;color:var(--ink);border-top:1px dashed #eccfa5;padding-top:12px;margin:12px 0 0}
+.bill-row.total span:last-child{color:var(--red)}
+label{display:block;font-weight:900;font-size:13px;margin:15px 0 7px}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:15px;background:#fff;color:var(--ink);outline:none;transition:.2s}
+input:focus,textarea:focus,select:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(245,179,1,.18)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{padding:14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;gap:9px;transition:.2s}
+.seg button .ic{width:19px;height:19px;color:var(--red)}
+.seg button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.seg button.on .ic{color:var(--amber)}
+.locbtn{width:100%;margin-top:14px;padding:14px;border-radius:14px;background:#fff0dc;color:var(--red2);font-weight:900;display:flex;align-items:center;justify-content:center;gap:9px;transition:.2s}
+.locbtn:hover{background:#ffe3bd}
+.locbtn .ic{width:19px;height:19px}
+.locmsg{font-size:13px;color:var(--green);font-weight:800;margin-top:9px;text-align:center;min-height:17px}
+.drawer-foot{padding:18px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.orderbtn{width:100%;padding:18px;border-radius:16px;background:linear-gradient(145deg,#17a558,var(--green));color:#fff;font-weight:950;font-size:16.5px;display:flex;align-items:center;justify-content:center;gap:11px;box-shadow:0 16px 34px rgba(18,140,74,.35);transition:.2s}
+.orderbtn:hover{transform:translateY(-2px)}
+.orderbtn .ic{width:22px;height:22px}
+.fine{font-size:12px;color:var(--mut);line-height:1.55;margin-top:12px;text-align:center}
+.modal{position:fixed;inset:0;z-index:95;background:rgba(13,7,4,.72);backdrop-filter:blur(6px);display:none;place-items:end center;padding:0}
+.modal.open{display:grid}
+.mbox{background:var(--paper);width:min(560px,100%);max-height:94dvh;overflow-y:auto;border-radius:28px 28px 0 0;animation:up .38s cubic-bezier(.32,.72,.24,1)}
+@keyframes up{from{transform:translateY(60px);opacity:.4}}
+.mbox-img{position:relative;aspect-ratio:16/9.5}
+.mbox-img img{width:100%;height:100%;object-fit:cover}
+.mbox-img .xbtn{position:absolute;top:16px;right:16px;background:rgba(13,7,4,.7);color:#fff;backdrop-filter:blur(6px)}
+.mbox-b{padding:24px}
+.mbox-b h3{font-size:27px;font-weight:950;letter-spacing:-.02em;margin:10px 0 8px}
+.mbox-b .desc{color:var(--mut);line-height:1.65;font-size:15px}
+.opt-title{font-weight:950;font-size:14px;margin:22px 0 11px;display:flex;justify-content:space-between}
+.opt-title small{color:var(--mut);font-weight:700}
+.sizes{display:grid;gap:10px}
+.size{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-radius:15px;border:1.5px solid var(--line);background:#fff;font-weight:850;transition:.18s;text-align:left;width:100%}
+.size small{display:block;color:var(--mut);font-weight:650;font-size:12px;margin-top:2px}
+.size .s-price{font-weight:950;color:var(--red)}
+.size.on{border-color:var(--red);background:#fff5f2;box-shadow:0 0 0 3px rgba(200,30,30,.12)}
+.addons{display:flex;gap:9px;flex-wrap:wrap}
+.addon{padding:10px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13.5px;transition:.18s}
+.addon.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.mbox-foot{display:flex;gap:14px;align-items:center;margin-top:26px}
+.mbox-foot .qty{background:#fff0dc;border-radius:999px;padding:6px 10px}
+.mbox-foot .qty button{background:#fff}
+.addbig{flex:1;padding:17px;border-radius:16px;background:var(--red);color:#fff;font-weight:950;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 16px 32px rgba(200,30,30,.35);transition:.2s}
+.addbig:hover{background:var(--dark)}
+.addbig .ic{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,24px);background:var(--dark);color:#fff;padding:14px 22px;border-radius:999px;font-weight:850;font-size:14.5px;z-index:120;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 20px 44px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center;max-width:92vw;text-align:center}
+.toast .ic{color:var(--amber);width:19px;height:19px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(min-width:761px){.modal{place-items:center;padding:22px}.mbox{border-radius:28px}}
+@media(max-width:900px){.nav nav{display:none}.callbtn{margin-left:auto}.visit-grid{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.gallery figure:first-child{grid-column:span 2;min-height:300px}}
+@media(max-width:560px){
+ body{padding-bottom:96px}
+ .logo-mark{width:46px;height:46px;border-radius:14px}.logo-name b{font-size:18px}.logo-name small{font-size:9px}
+ .callbtn{padding:11px 14px}.callbtn span{display:none}
+ .hero-in{padding:52px 0 48px}.stat{padding:0 17px}.stat b{font-size:22px}
+ section{padding-top:50px}.grid{grid-template-columns:1fr 1fr;gap:13px}
+ .card-b{padding:14px}.card-b h3{font-size:15.5px}.card-b p{font-size:12.5px}
+ .price b{font-size:17px}.add{padding:10px 14px;font-size:13px}
+ .foot{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.gallery figure,.gallery figure:first-child{grid-column:auto;min-height:230px}
+ .bottombar{left:12px;right:12px;transform:none;justify-content:space-between;padding:8px 10px}
+ .bb-btn{width:54px;height:50px}.bb-cart{width:62px;height:56px}
+ .search{min-width:100%}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+
+<!-- SVG icon set: every logo/icon on this page is CSS/SVG designed. No emojis, no screenshot icons. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-pizza" viewBox="0 0 24 24"><path d="M12 21 3.5 5.2A15.5 15.5 0 0 1 20.5 5.2Z"/><path d="M3.5 5.2a15.5 15.5 0 0 1 17 0"/><circle cx="10" cy="10" r="1.6"/><circle cx="14.5" cy="13.5" r="1.6"/><circle cx="11.5" cy="16.5" r="1.3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5v-9h9L21 12l-8.5 8.5Z"/><circle cx="8" cy="8" r="1.7"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.5H6.2Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21Z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.5 5L8 11a13 13 0 0 0 5 5l2-2.5 5 1.5v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8.8 8.6c.3-.7 1.3-.7 1.6 0l.5 1.2c.1.4 0 .8-.3 1.1a6.6 6.6 0 0 0 2.5 2.5c.3-.3.7-.4 1.1-.3l1.2.5c.7.3.7 1.3 0 1.6-2.9 1.4-8.4-4.1-7-6.9Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5S5 15.8 5 9.8a7 7 0 0 1 14 0c0 6-7 11.7-7 11.7Z"/><circle cx="12" cy="9.8" r="2.6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5-3.5 5-3.5 9a3.6 3.6 0 0 0 7 0c0-1.6-.8-2.6-1.6-3.8C16.6 10 18 12 18 14.5A6 6 0 0 1 6 14.5C6 8.8 11 6.8 12 3Z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8Z"/></symbol>
+<symbol id="i-burger" viewBox="0 0 24 24"><path d="M4.5 10a7.5 5.5 0 0 1 15 0Z"/><path d="M3.5 13.5c2 1.6 4-1.4 6 .2s4-1.4 6 .2 3.6.6 5-.4"/><path d="M4.5 17.5h15a7.5 4 0 0 1-15 0Z"/></symbol>
+<symbol id="i-wrap" viewBox="0 0 24 24"><path d="M5 19 15.5 4.5A4.6 4.6 0 0 1 20 8L9.5 20.5A3 3 0 0 1 5 19Z"/><path d="m13 7 4 4M9.5 12l4 4"/></symbol>
+<symbol id="i-sides" viewBox="0 0 24 24"><path d="M6 10h12l-1.4 10.5H7.4Z"/><path d="m8.5 10 1-6M12 10V3.5M15.5 10l1.2-6"/></symbol>
+<symbol id="i-pasta" viewBox="0 0 24 24"><path d="M3.5 13h17a8.5 6.5 0 0 1-17 0Z"/><path d="M7 10c1.5-2.5 3.5 1 5-1.5S15.5 10 17 8"/><path d="M9 20.5h6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3.4"/><circle cx="18" cy="17" r="3.4"/><path d="M6 17 9.5 9H13l2.5 5.5M9.5 9 8 5.5H5.5M15.5 14.5 18 17M13 9l1.8-3.5H17"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.5v6c0 4.6 3 7.7 7 9.5 4-1.8 7-4.9 7-9.5v-6Z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.4"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.6a3.4 3.4 0 0 1 0 5.9M17.5 14.8A5.5 5.5 0 0 1 21 20"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+
+<div class="demo"><b>DEMO</b>Demo website — final version will be on your own domain &nbsp;|&nbsp; <a href="https://wa.me/923114033546" target="_blank" rel="noopener">Create Your Website: 0311 4033546</a></div>
+
+<header><div class="wrap nav">
+<a class="logo" href="#top" aria-label="Pizza Viza Hut home">
+<span class="logo-mark"><svg class="ic"><use href="#i-pizza"/></svg></span>
+<span class="logo-name"><b>PIZZA <span>VIZA</span> HUT</b><small>Unique Name in the Pizza World</small></span>
+</a>
+<nav><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#how">How to Order</a><a href="#visit">Visit Us</a><a href="#myorders">My Orders</a></nav>
+<a class="callbtn" href="https://wa.me/923006556940" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span>0300-6556940</span></a>
+</div></header>
+
+<main id="top">
+<div class="hero">
+<img class="hero-bg" src="images/hero-pizza.jpg" alt="Loaded chicken pizza with cheese pull at Pizza Viza Hut">
+<div class="wrap"><div class="hero-in">
+<span class="offer"><svg class="ic"><use href="#i-flame"/></svg>FLAT 50% OFF — 2026</span>
+<h1>Hot pizza.<br>Loaded taste.<br><em>45 minutes</em> to your door.</h1>
+<p>Queen Road Branch Family Hall, Alif Chowk Shaheen Park, Sargodha. Pizzas from Rs. 350, crispy zinger burgers, shawarma, wings, pasta and family deals — order online and we confirm on WhatsApp.</p>
+<div class="cta">
+<a class="btn btn-red" href="#menu"><svg class="ic"><use href="#i-pizza"/></svg>Order Now</a>
+<a class="btn btn-glass" href="#deals"><svg class="ic"><use href="#i-tag"/></svg>Family Deals</a>
+</div>
+<div class="stats">
+<div class="stat"><b>45<span> min</span></b><small>Home Delivery</small></div>
+<div class="stat"><b>Rs. 350</b><small>Pizza Starting</small></div>
+<div class="stat"><b>50<span>%</span> OFF</b><small>Flat — 2026</small></div>
+<div class="stat"><b>Family</b><small>Hall · Queen Road</small></div>
+</div>
+</div></div></div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+<section id="menu"><div class="wrap">
+<div class="head-row reveal"><div>
+<span class="kicker">Our Menu</span>
+<h2>Pick your favourite.<br>We will make it hot.</h2>
+<p class="sub">Tap any item for full detail, choose your size and add to cart. Every price here is our real menu price — no hidden charges in the menu.</p>
+</div>
+<div class="search"><svg class="ic"><use href="#i-search"/></svg><input id="search" type="text" placeholder="Search pizza, burger, deal..." aria-label="Search menu"></div>
+</div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="deals" id="deals"><div class="wrap">
+<div class="reveal"><span class="kicker">Family Deals</span>
+<h2>Big hunger?<br><em>Deal</em> with it.</h2>
+<p class="sub">Student, Special, Zinger, Golden and Big deals — made for families, friends and late-night cravings. One tap adds the full deal to your cart.</p></div>
+<div class="grid" id="dealGrid"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<div class="reveal"><span class="kicker">How to Order</span>
+<h2>From craving to doorbell<br>in four easy steps.</h2></div>
+<div class="steps">
+<div class="step reveal" data-n="01"><div class="step-ic"><svg class="ic"><use href="#i-pizza"/></svg></div><h3>Choose Your Food</h3><p>Browse the menu, tap an item, pick your size — 7, 10, 13 or 16 inch pizza, or a full family deal.</p></div>
+<div class="step reveal" data-n="02"><div class="step-ic"><svg class="ic"><use href="#i-bag"/></svg></div><h3>Add to Cart</h3><p>Add everything you want. Your cart stays saved on your phone, even if you close the page.</p></div>
+<div class="step reveal" data-n="03"><div class="step-ic"><svg class="ic"><use href="#i-wa"/></svg></div><h3>Confirm on WhatsApp</h3><p>Fill your name, number and address. Your order goes straight to our WhatsApp 0300-6556940 with live location.</p></div>
+<div class="step reveal" data-n="04"><div class="step-ic"><svg class="ic"><use href="#i-bike"/></svg></div><h3>Hot at Your Door</h3><p>We prepare it fresh and deliver in just 45 minutes. Pay cash when your food arrives.</p></div>
+</div>
+
+<div class="gallery">
+<figure class="reveal"><img src="images/deal.jpg" alt="Family table with pizza, burgers, shawarma and wings"><figcaption>Family Hall Feast<small>Pizza, burgers, shawarma, wings — one table, full family</small></figcaption></figure>
+<figure class="reveal"><img src="images/burger.jpg" alt="Crispy zinger burger"><figcaption>Crispy Zinger<small>From Rs. 290</small></figcaption></figure>
+<figure class="reveal"><img src="images/shawarma.jpg" alt="Chicken shawarma wrap"><figcaption>Chicken Shawarma<small>From Rs. 200</small></figcaption></figure>
+<figure class="reveal"><img src="images/pasta.jpg" alt="Creamy special pasta"><figcaption>Special Pasta<small>From Rs. 580</small></figcaption></figure>
+<figure class="reveal"><img src="images/wings.jpg" alt="Spicy hot wings"><figcaption>Hot Wings<small>From Rs. 300</small></figcaption></figure>
+</div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+<div class="reveal"><span class="kicker">Visit Us</span>
+<h2>Dine in with family,<br>or we come to you.</h2></div>
+<div class="visit-grid">
+<div class="map-card reveal">
+<img src="images/family-hall.jpg" alt="Pizza Viza Hut family hall table">
+<div class="map-pin"><svg class="ic"><use href="#i-pin"/></svg></div>
+<div class="map-info"><b>Queen Road Branch — Family Hall</b>
+<p>Alif Chowk, Shaheen Park, Sargodha<br>Home delivery in just 45 minutes.</p></div>
+</div>
+<div class="info-list">
+<div class="info reveal"><div class="info-ic"><svg class="ic"><use href="#i-pin"/></svg></div><div><b>Our Address</b><p>Queen Road Branch Family Hall, Alif Chowk, Shaheen Park, Sargodha.</p></div></div>
+<div class="info reveal"><div class="info-ic"><svg class="ic"><use href="#i-wa"/></svg></div><div><b>Order on WhatsApp</b><p>Cell &amp; WhatsApp: <a href="https://wa.me/923006556940" target="_blank" rel="noopener">0300-6556940</a><br>Tel: <a href="tel:+92483740740">048-3740740</a> · <a href="tel:+92483741140">048-3741140</a></p></div></div>
+<div class="info reveal"><div class="info-ic"><svg class="ic"><use href="#i-bike"/></svg></div><div><b>Home Delivery — 45 Minutes</b><p>Order online here, or call us. Fresh, hot and loaded, straight to your door.</p></div></div>
+<div class="info reveal"><div class="info-ic"><svg class="ic"><use href="#i-users"/></svg></div><div><b>Family Hall</b><p>Bring the whole family. Big deals, big table, full taste — Queen Road branch.</p></div></div>
+<div class="info reveal"><div class="info-ic"><svg class="ic"><use href="#i-shield"/></svg></div><div><b>For Complaints</b><p>Call &amp; WhatsApp: <a href="https://wa.me/923227745940" target="_blank" rel="noopener">0322-7745940</a><br>Your feedback makes us better.</p></div></div>
+</div>
+</div>
+
+<div class="faq" id="faq"></div>
+</div></section>
+
+<section id="myorders"><div class="wrap">
+<div class="reveal"><span class="kicker">My Orders</span>
+<h2>Your orders,<br>live status.</h2>
+<p class="sub">Orders you place on this phone appear here. Watch your order move from Pending to Approved to Processing.</p></div>
+<div id="orders"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="foot">
+<div>
+<a class="logo" href="#top"><span class="logo-mark"><svg class="ic"><use href="#i-pizza"/></svg></span>
+<span class="logo-name"><b>PIZZA <span>VIZA</span> HUT</b><small>Unique Name in the Pizza World</small></span></a>
+<p>Flat 50% OFF 2026. Pizzas, zinger burgers, shawarma, wings, pasta and family deals — Queen Road, Sargodha. Home delivery in 45 minutes.</p>
+</div>
+<div><h4>Explore</h4><ul>
+<li><a href="#menu">Full Menu</a></li><li><a href="#deals">Family Deals</a></li>
+<li><a href="#how">How to Order</a></li><li><a href="#myorders">My Orders</a></li></ul></div>
+<div><h4>Contact</h4><ul>
+<li>Queen Road, Alif Chowk, Shaheen Park, Sargodha</li>
+<li><a href="https://wa.me/923006556940" target="_blank" rel="noopener">WhatsApp: 0300-6556940</a></li>
+<li><a href="tel:+92483740740">Tel: 048-3740740 · 048-3741140</a></li>
+<li><a href="https://wa.me/923227745940" target="_blank" rel="noopener">Complaints: 0322-7745940</a></li></ul></div>
+</div>
+<div class="copy"><span>Pizza Viza Hut — Demo website preview. Final website will carry your own domain and full online ordering.</span>
+<span>Demo by Musa Store · 0311 4033546</span></div>
+</div></footer>
+
+<!-- Bottom fixed bar: CSS/SVG icons only, no written names -->
+<nav class="bottombar" aria-label="Quick navigation">
+<button class="bb-btn on" data-go="top" aria-label="Home"><svg class="ic"><use href="#i-home"/></svg></button>
+<button class="bb-btn" data-go="menu" aria-label="Menu"><svg class="ic"><use href="#i-pizza"/></svg></button>
+<button class="bb-btn bb-cart" id="bbCart" aria-label="Cart"><svg class="ic"><use href="#i-bag"/></svg><span class="bb-badge" id="bbBadge">0</span></button>
+<button class="bb-btn" data-go="deals" aria-label="Deals"><svg class="ic"><use href="#i-tag"/></svg></button>
+<button class="bb-btn" data-go="myorders" aria-label="My orders"><svg class="ic"><use href="#i-receipt"/></svg></button>
+</nav>
+
+<div class="overlay" id="overlay"><aside class="drawer" aria-label="Cart and checkout">
+<div class="drawer-head"><div class="info-ic" style="width:46px;height:46px"><svg class="ic"><use href="#i-bag"/></svg></div>
+<h3>Your Cart</h3>
+<button class="xbtn" onclick="closeCart()" aria-label="Close cart"><svg class="ic"><use href="#i-x"/></svg></button></div>
+<div class="drawer-body">
 <div id="cartItems"></div>
-<div class="row" style="font-size:19px;font-weight:900;margin:16px 0"><span>Total</span><span>Rs. <span id="total">0</span></span></div>
-<label>Your Name</label><input id="cname" placeholder="e.g. Ahmed Raza">
-<label>Mobile / WhatsApp Number</label><input id="cphone" placeholder="03xx-xxxxxxx">
-<label>Delivery Address</label><textarea id="caddr" rows="2" placeholder="House, street, area, city"></textarea>
-<button class="add" style="width:100%;margin-bottom:12px;background:#111" onclick="getLoc()">Use My Live Location</button>
-<div id="locmsg" style="font-size:13px;color:#128c4a;font-weight:700;margin-bottom:10px"></div>
-<button class="order" onclick="placeOrder()">Confirm Order on WhatsApp</button>
-<p style="font-size:12px;color:#888;margin-top:10px">Order goes to Pizza Viza Hut WhatsApp 0300-6556940 and restaurant admin. Once confirmed, order cannot be cancelled online — call 0300-6556940 for any change.</p>
-</div></div>
+<div id="checkoutBox">
+<div class="bill">
+<div class="bill-row"><span>Items total</span><span>Rs. <span id="subTotal">0</span></span></div>
+<div class="bill-row"><span>Delivery</span><span>Confirmed on call</span></div>
+<div class="bill-row"><span>Payment</span><span>Cash on delivery</span></div>
+<div class="bill-row total"><span>Total to pay</span><span>Rs. <span id="grandTotal">0</span></span></div>
+</div>
+<label>Order Type</label>
+<div class="seg" id="orderType">
+<button type="button" class="on" data-type="Home Delivery"><svg class="ic"><use href="#i-bike"/></svg>Home Delivery</button>
+<button type="button" data-type="Pickup from Restaurant"><svg class="ic"><use href="#i-home"/></svg>Pickup</button>
+</div>
+<label for="cname">Your Name</label><input id="cname" type="text" placeholder="e.g. Ahmed Raza" autocomplete="name">
+<label for="cphone">Mobile / WhatsApp Number</label><input id="cphone" type="tel" placeholder="03xx-xxxxxxx" autocomplete="tel">
+<label for="caddr">Delivery Address</label><textarea id="caddr" rows="2" placeholder="House, street, area, city"></textarea>
+<label for="cnote">Special Note <span style="color:var(--mut);font-weight:650">(optional)</span></label>
+<input id="cnote" type="text" placeholder="Less spicy, extra sauce, ring the bell...">
+<button type="button" class="locbtn" onclick="getLoc()"><svg class="ic"><use href="#i-pin"/></svg>Attach My Live Location</button>
+<div class="locmsg" id="locmsg"></div>
+</div>
+</div>
+<div class="drawer-foot">
+<button class="orderbtn" onclick="placeOrder()"><svg class="ic"><use href="#i-wa"/></svg>Confirm Order on WhatsApp</button>
+<p class="fine">Your order goes to Pizza Viza Hut WhatsApp 0300-6556940 and the restaurant admin panel. Once confirmed, an online order cannot be cancelled — call 0300-6556940 for any change.</p>
+</div>
+</aside></div>
 
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"><svg class="ic"><use href="#i-check"/></svg><span id="toastText"></span></div>
 
 <script>
 const WA='923006556940';
-const PIZZA_SIZES=[['Size 7"',350],['Size 10"',730],['Size 13"',1000],['Size 16"',1750]];
-const SPECIAL_SIZES=[['Size 7"',390],['Size 10"',850],['Size 13"',1090]];
-const NEW_SIZES=[['Size 7"',450],['Size 10"',890],['Size 13"',1250]];
+const PIZZA_SIZES=[['Size 7"',350,'Perfect for one'],['Size 10"',730,'Good for two'],['Size 13"',1000,'Family favourite'],['Size 16"',1750,'Full family feast']];
+const SPECIAL_SIZES=[['Size 7"',390,'Perfect for one'],['Size 10"',850,'Good for two'],['Size 13"',1090,'Family favourite']];
+const NEW_SIZES=[['Size 7"',450,'Perfect for one'],['Size 10"',890,'Good for two'],['Size 13"',1250,'Family favourite']];
 const MENU=[
-{id:'cs',cat:'Pizza',name:'Chicken Supreme',desc:'Cheese, spicy chicken, onion, green pepper, olives, mushroom.',img:'images/hero-pizza.jpg',sizes:PIZZA_SIZES},
-{id:'cf',cat:'Pizza',name:'Chicken Fajita',desc:'Cheese, fajita chicken, olives, mushrooms, capsicum, onions.',img:'images/pizza2.jpg',sizes:PIZZA_SIZES},
-{id:'cb',cat:'Pizza',name:'Chicken BAR. B. Q',desc:'Tikka boti, onion, hot chilli cheese — smoky BBQ taste.',img:'images/hero-pizza.jpg',sizes:PIZZA_SIZES},
-{id:'hs',cat:'Pizza',name:'Hot & Spicy Pizza',desc:'Cheese, onion, hot chilly, hot sauce. For spice lovers.',img:'images/pizza2.jpg',sizes:PIZZA_SIZES},
-{id:'vg',cat:'Pizza',name:'Vegeterian',desc:'Cheese, onion, green pepper, olives, mushrooms, tomato.',img:'images/hero-pizza.jpg',sizes:PIZZA_SIZES},
-{id:'cm',cat:'Pizza',name:'Chilly Maxican',desc:'Cheese, green chilly, ring of onion, capsicum, chicken.',img:'images/pizza2.jpg',sizes:PIZZA_SIZES},
-{id:'pvs',cat:'Special Pizza',name:'Pizza Vizza Special',desc:'Our signature special flavour, loaded topping.',img:'images/hero-pizza.jpg',sizes:SPECIAL_SIZES},
-{id:'ach',cat:'Special Pizza',name:'Achari Special',desc:'Tangy achari taste with loaded chicken and cheese.',img:'images/pizza2.jpg',sizes:SPECIAL_SIZES},
-{id:'mal',cat:'Special Pizza',name:'Malai Boti Special',desc:'Creamy malai boti, soft cheese, rich flavour.',img:'images/hero-pizza.jpg',sizes:SPECIAL_SIZES},
-{id:'beh',cat:'New Arrival',name:'Behari Kabab Pizza',desc:'New arrival — behari kabab pieces on cheesy base.',img:'images/pizza2.jpg',sizes:NEW_SIZES},
-{id:'roy',cat:'New Arrival',name:'Royal Crust Pizza',desc:'New arrival royal crust, extra loaded edges.',img:'images/hero-pizza.jpg',sizes:NEW_SIZES},
-{id:'cst',cat:'New Arrival',name:'Cheese Stuff Crust Pizza',desc:'Cheese stuffed inside the crust — every bite cheesy.',img:'images/pizza2.jpg',sizes:NEW_SIZES},
-{id:'cho',cat:'Special Pizza',name:'Special Choras Pizza — Double Topping',desc:'Any flavour, double topping. Small / Medium / Large.',img:'images/hero-pizza.jpg',sizes:[['Small',500],['Medium',950],['Large',1450]]},
-{id:'zb',cat:'Burgers',name:'Zinger Burger',desc:'Crispy zinger fillet, fresh bun, special sauce.',img:'images/burger.jpg',sizes:[['Regular',290]]},
-{id:'szb',cat:'Burgers',name:'Senior Zinger Burger',desc:'Bigger zinger, more crunch, more taste.',img:'images/burger.jpg',sizes:[['Regular',360]]},
-{id:'tb',cat:'Burgers',name:'Tower Burger',desc:'Tower stacked burger for big hunger.',img:'images/burger.jpg',sizes:[['Regular',400]]},
-{id:'csh',cat:'Shawarma',name:'Chicken Shawarma',desc:'Juicy chicken shawarma with garlic sauce.',img:'images/shawarma.jpg',sizes:[['Regular',200]]},
-{id:'zsh',cat:'Shawarma',name:'Zinger Shawarma',desc:'Crispy zinger wrapped shawarma style.',img:'images/shawarma.jpg',sizes:[['Regular',290]]},
-{id:'hw',cat:'Sides',name:'Hot Wings Deal',desc:'Spicy hot wings, crispy outside juicy inside.',img:'images/wings.jpg',sizes:[['5 Pc.',300],['10 Pc.',600]]},
-{id:'ng',cat:'Sides',name:'Nuggets',desc:'Golden crispy chicken nuggets.',img:'images/nuggets.jpg',sizes:[['5 Pc.',220],['10 Pc.',400]]},
-{id:'sp',cat:'Pasta & Fries',name:'Special Pasta',desc:'Creamy special pasta, loaded chicken.',img:'images/pasta.jpg',sizes:[['Medium',580],['Large',790]]},
-{id:'lf',cat:'Pasta & Fries',name:'Loaded Fries',desc:'Fries loaded with sauce, cheese and chicken.',img:'images/fries.jpg',sizes:[['Medium',450],['Large',650]]},
+{id:'cs',cat:'Pizza',icon:'i-pizza',name:'Chicken Supreme',desc:'Cheese, spicy chicken, onion, green pepper, olives and mushroom — the full supreme load.',img:'images/pizza-supreme.jpg',tag:'Best Seller',sizes:PIZZA_SIZES},
+{id:'cf',cat:'Pizza',icon:'i-pizza',name:'Chicken Fajita',desc:'Cheese, fajita chicken, olives, mushrooms, capsicum and onions with a smoky fajita kick.',img:'images/pizza-fajita.jpg',tag:'Most Ordered',sizes:PIZZA_SIZES},
+{id:'cb',cat:'Pizza',icon:'i-pizza',name:'Chicken BAR. B. Q',desc:'Tikka boti, onion and hot chilli cheese — deep smoky BBQ taste in every bite.',img:'images/pizza-special.jpg',tag:'Smoky',sizes:PIZZA_SIZES},
+{id:'hs',cat:'Pizza',icon:'i-pizza',name:'Hot & Spicy Pizza',desc:'Cheese, onion, hot chilly and hot sauce. Built for true spice lovers.',img:'images/pizza-new.jpg',tag:'Spicy',sizes:PIZZA_SIZES},
+{id:'vg',cat:'Pizza',icon:'i-pizza',name:'Vegeterian',desc:'Cheese, onion, green pepper, olives, mushrooms and tomato — fresh garden load.',img:'images/pizza-fajita.jpg',tag:'Veggie',sizes:PIZZA_SIZES},
+{id:'cm',cat:'Pizza',icon:'i-pizza',name:'Chilly Maxican',desc:'Cheese, green chilly, ring of onion, capsicum and chicken — Mexican style heat.',img:'images/pizza-supreme.jpg',tag:'Spicy',sizes:PIZZA_SIZES},
+{id:'pvs',cat:'Special Pizza',icon:'i-star',name:'Pizza Vizza Special',desc:'Our signature special flavour with loaded topping — the taste we are famous for.',img:'images/hero-pizza.jpg',tag:'Signature',sizes:SPECIAL_SIZES},
+{id:'ach',cat:'Special Pizza',icon:'i-star',name:'Achari Special',desc:'Tangy achari taste with loaded chicken and melted cheese.',img:'images/pizza-special.jpg',tag:'Tangy',sizes:SPECIAL_SIZES},
+{id:'mal',cat:'Special Pizza',icon:'i-star',name:'Malai Boti Special',desc:'Creamy malai boti pieces, soft cheese and rich royal flavour.',img:'images/pizza-new.jpg',tag:'Creamy',sizes:SPECIAL_SIZES},
+{id:'cho',cat:'Special Pizza',icon:'i-star',name:'Special Choras Pizza',desc:'Double topping, any flavour you like. Small, Medium or Large — double the load.',img:'images/hero-pizza.jpg',tag:'Double Topping',sizes:[['Small',500,'Double topping'],['Medium',950,'Double topping'],['Large',1450,'Double topping']]},
+{id:'beh',cat:'New Arrival',icon:'i-flame',name:'Behari Kabab Pizza',desc:'New arrival — juicy behari kabab pieces spread over a cheesy base.',img:'images/pizza-new.jpg',tag:'New',sizes:NEW_SIZES},
+{id:'roy',cat:'New Arrival',icon:'i-flame',name:'Royal Crust Pizza',desc:'New arrival royal crust with extra loaded edges — crust you will finish.',img:'images/pizza-special.jpg',tag:'New',sizes:NEW_SIZES},
+{id:'cst',cat:'New Arrival',icon:'i-flame',name:'Cheese Stuff Crust Pizza',desc:'Cheese stuffed inside the crust — every single bite is cheesy.',img:'images/pizza-supreme.jpg',tag:'New',sizes:NEW_SIZES},
+{id:'zb',cat:'Burgers',icon:'i-burger',name:'Zinger Burger',desc:'Crispy zinger fillet, fresh bun, lettuce and our special sauce.',img:'images/burger.jpg',tag:'Crispy',sizes:[['Regular',290,'Crispy zinger fillet']]},
+{id:'szb',cat:'Burgers',icon:'i-burger',name:'Senior Zinger Burger',desc:'Bigger zinger, more crunch, more taste — for serious hunger.',img:'images/burger.jpg',tag:'Bigger',sizes:[['Regular',360,'Extra crispy, extra big']]},
+{id:'tb',cat:'Burgers',icon:'i-burger',name:'Tower Burger',desc:'Tower-stacked burger built tall for big appetites.',img:'images/burger.jpg',tag:'Tower',sizes:[['Regular',400,'Stacked tall']]},
+{id:'csh',cat:'Shawarma',icon:'i-wrap',name:'Chicken Shawarma',desc:'Juicy chicken shawarma wrapped soft with garlic sauce.',img:'images/shawarma.jpg',tag:'Juicy',sizes:[['Regular',200,'Garlic sauce inside']]},
+{id:'zsh',cat:'Shawarma',icon:'i-wrap',name:'Zinger Shawarma',desc:'Crispy zinger wrapped shawarma style — crunch in every bite.',img:'images/shawarma.jpg',tag:'Crispy',sizes:[['Regular',290,'Crispy zinger wrap']]},
+{id:'hw',cat:'Sides',icon:'i-sides',name:'Hot Wings Deal',desc:'Spicy hot wings — crispy outside, juicy inside, sauce all over.',img:'images/wings.jpg',tag:'Spicy',sizes:[['5 Pc.',300,'Starter pack'],['10 Pc.',600,'Sharing pack']]},
+{id:'ng',cat:'Sides',icon:'i-sides',name:'Nuggets',desc:'Golden crispy chicken nuggets, perfect with any deal.',img:'images/nuggets.jpg',tag:'Golden',sizes:[['5 Pc.',220,'Starter pack'],['10 Pc.',400,'Sharing pack']]},
+{id:'sp',cat:'Pasta & Fries',icon:'i-pasta',name:'Special Pasta',desc:'Creamy special pasta loaded with chicken and melted cheese.',img:'images/pasta.jpg',tag:'Creamy',sizes:[['Medium',580,'Good for one'],['Large',790,'Good for sharing']]},
+{id:'lf',cat:'Pasta & Fries',icon:'i-pasta',name:'Loaded Fries',desc:'Fries loaded with cheese sauce, chicken and jalapenos.',img:'images/fries.jpg',tag:'Loaded',sizes:[['Medium',450,'Good for one'],['Large',650,'Good for sharing']]},
 ];
 const DEALS=[
-{id:'d1',cat:'Deals',name:'Student Deal',desc:'1 Small Pizza (special flavour, extra topping) + 1 Zinger Burger + 1 Chicken Shawarma + 1 Ltr Drink.',img:'images/deal.jpg',sizes:[['Deal',890]]},
-{id:'d2',cat:'Deals',name:'Special Deal',desc:'1 Medium Pizza Special + 1 Zinger Burger + 1 Shawarma + 1.5 Ltr Cold Drink. Pizza with extra topping.',img:'images/deal.jpg',sizes:[['Deal',1330]]},
-{id:'d3',cat:'Deals',name:'Zinger Deal',desc:'6 Zinger Burgers + 1.5 Ltr Drink. Perfect for friends.',img:'images/burger.jpg',sizes:[['Deal',1690]]},
-{id:'d4',cat:'Deals',name:'Golden Deal',desc:'1 Pizza Viza Special Large + 1 Zinger Burger + 4 Chicken Shawarma + 1.5 Ltr Cold Drink. Extra topping pizza.',img:'images/deal.jpg',sizes:[['Deal',1950]]},
-{id:'d5',cat:'Deals',name:'Big Deal',desc:'2 Medium Pizza Special + 10 Hot Wings + 1 Zinger Burger + 1.5 Ltr Cold Drink.',img:'images/deal.jpg',sizes:[['Deal',2250]]},
-{id:'d6',cat:'Deals',name:'Friday & Sunday Offer',desc:'4 Pizzas deal — 4 Small Rs.1150 · 4 Medium Rs.2100 · 4 Large Rs.3200.',img:'images/hero-pizza.jpg',sizes:[['4 Small',1150],['4 Medium',2100],['4 Large',3200]]},
-{id:'d7',cat:'Deals',name:'Mid Night Deal',desc:'1 Large Pizza + 1 Ltr Drink. Late night hunger solved.',img:'images/pizza2.jpg',sizes:[['Deal',950]]},
+{id:'d1',cat:'Deals',icon:'i-tag',name:'Student Deal',desc:'1 Small Pizza (special flavour, extra topping) + 1 Zinger Burger + 1 Chicken Shawarma + 1 Ltr Drink.',img:'images/deal.jpg',tag:'Student',sizes:[['Full Deal',890,'Pizza + burger + shawarma + drink']]},
+{id:'d2',cat:'Deals',icon:'i-tag',name:'Special Deal',desc:'1 Medium Pizza Special + 1 Zinger Burger + 1 Shawarma + 1.5 Ltr Cold Drink. Pizza with extra topping.',img:'images/deal.jpg',tag:'Popular',sizes:[['Full Deal',1330,'Medium pizza + burger + shawarma + drink']]},
+{id:'d3',cat:'Deals',icon:'i-tag',name:'Zinger Deal',desc:'6 Zinger Burgers + 1.5 Ltr Drink. The perfect friends pack.',img:'images/burger.jpg',tag:'Friends',sizes:[['Full Deal',1690,'6 burgers + 1.5 Ltr drink']]},
+{id:'d4',cat:'Deals',icon:'i-tag',name:'Golden Deal',desc:'1 Pizza Viza Special Large + 1 Zinger Burger + 4 Chicken Shawarma + 1.5 Ltr Cold Drink. Extra topping pizza.',img:'images/deal.jpg',tag:'Golden',sizes:[['Full Deal',1950,'Large special + burger + 4 shawarma + drink']]},
+{id:'d5',cat:'Deals',icon:'i-tag',name:'Big Deal',desc:'2 Medium Pizza Special + 10 Hot Wings + 1 Zinger Burger + 1.5 Ltr Cold Drink.',img:'images/family-hall.jpg',tag:'Biggest',sizes:[['Full Deal',2250,'2 pizzas + wings + burger + drink']]},
+{id:'d6',cat:'Deals',icon:'i-tag',name:'Friday & Sunday Offer',desc:'Weekend dhamaka — 4 Pizzas together. 4 Small, 4 Medium or 4 Large.',img:'images/hero-pizza.jpg',tag:'Weekend',sizes:[['4 Small',1150,'Friday & Sunday only'],['4 Medium',2100,'Friday & Sunday only'],['4 Large',3200,'Friday & Sunday only']]},
+{id:'d7',cat:'Deals',icon:'i-tag',name:'Mid Night Deal',desc:'1 Large Pizza + 1 Ltr Drink. Late-night hunger, solved.',img:'images/pizza-supreme.jpg',tag:'Mid Night',sizes:[['Full Deal',950,'Large pizza + 1 Ltr drink']]},
+];
+const FAQ=[
+['How do I order online?','Tap any item, choose your size, add to cart, then press the bag icon at the bottom. Fill your name, number and address, and confirm — your order opens in WhatsApp straight to Pizza Viza Hut 0300-6556940.'],
+['How long does home delivery take?','Just 45 minutes. Your food is prepared fresh after your order is confirmed, then delivered hot to your door.'],
+['What are the pizza sizes and prices?','Regular flavours: Size 7" Rs. 350, Size 10" Rs. 730, Size 13" Rs. 1000, Size 16" Rs. 1750. Special flavours start at Rs. 390 and new arrivals at Rs. 450. Flat 50% OFF 2026 is already applied in these menu prices.'],
+['Can I dine in with my family?','Yes — Queen Road Branch Family Hall, Alif Chowk, Shaheen Park, Sargodha is made for family dining. Big deals and a full family table.'],
+['How do I pay?','Cash on delivery or cash at pickup. Delivery charges, if any for your area, are confirmed on call before your order is prepared.'],
+['Can I cancel or change my order?','Once confirmed, an online order cannot be cancelled from the website. For any change, call or WhatsApp 0300-6556940 immediately.'],
+['Where do I complain or give feedback?','Call & WhatsApp 0322-7745940. Your feedback makes us better.'],
 ];
 const ALL=[...MENU,...DEALS];
-let cat='All',cart=JSON.parse(localStorage.getItem('pvh_cart')||'[]'),loc='';
+const CAT_ICONS={'All':'i-star','Pizza':'i-pizza','Special Pizza':'i-star','New Arrival':'i-flame','Burgers':'i-burger','Shawarma':'i-wrap','Sides':'i-sides','Pasta & Fries':'i-pasta','Deals':'i-tag'};
+let cat='All',query='',cart=JSON.parse(localStorage.getItem('pvh_cart')||'[]'),loc='',orderType='Home Delivery';
+const $=id=>document.getElementById(id);
+const money=n=>'Rs. '+n.toLocaleString('en-PK');
+const icon=(n,c='ic')=>`<svg class="${c}"><use href="#${n}"/></svg>`;
+
+/* marquee */
+const mqItems=['Flat 50% OFF 2026','Pizza from Rs. 350','Home Delivery 45 Minutes','Zinger Burger Rs. 290','Family Deals','Queen Road Sargodha','Chicken Shawarma Rs. 200','Mid Night Deal Rs. 950'];
+const mqHalf=mqItems.map(t=>`<span>${t}<i></i></span>`).join('');
+$('mq').innerHTML=mqHalf+mqHalf;
+
+/* menu */
 const cats=['All',...new Set(MENU.map(x=>x.cat))];
-function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
-function card(x){return `<div class="card"><img src="${x.img}" alt="${x.name}"><div class="b"><h3>${x.name}</h3><p>${x.desc}</p><div class="row"><span class="price">Rs. ${x.sizes[0][1]}</span><button class="add" onclick="detail('${x.id}')">View &amp; Add</button></div></div></div>`}
-function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<button class="cat ${c===cat?'on':''}" onclick="cat='${c}';renderCats();renderMenu()">${c}</button>`).join('')}
-function renderMenu(){document.getElementById('grid').innerHTML=MENU.filter(x=>cat==='All'||x.cat===cat).map(card).join('')}
-document.getElementById('dealGrid').innerHTML=DEALS.map(card).join('');
-let cur=null,curSize=0;
-function detail(id){cur=ALL.find(x=>x.id===id);curSize=0;drawDetail();document.getElementById('modal').classList.add('open')}
-function drawDetail(){document.getElementById('mbox').innerHTML=`<img src="${cur.img}"><div class="b">
-<button class="x" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
-<span class="badge">${cur.cat}</span><h3 style="font-size:26px;margin:12px 0 6px">${cur.name}</h3><p style="color:#666;line-height:1.6">${cur.desc}</p>
-<p style="margin-top:14px;font-weight:800">Choose Size</p><div class="size">${cur.sizes.map((s,i)=>`<button class="${i===curSize?'on':''}" onclick="curSize=${i};drawDetail()">${s[0]} — Rs. ${s[1]}</button>`).join('')}</div>
-<div class="row"><span class="price" style="font-size:24px">Rs. ${cur.sizes[curSize][1]}</span>
-<button class="add" style="padding:14px 24px" onclick="addCart()">Add to Cart</button></div>
-<p style="font-size:12px;color:#888;margin-top:12px">Home delivery in 45 minutes · Queen Road, Sargodha · 0300-6556940</p></div>`}
-function addCart(){const s=cur.sizes[curSize],key=cur.id+'_'+s[0];const f=cart.find(x=>x.key===key);
-if(f)f.qty++;else cart.push({key,name:cur.name,size:s[0],price:s[1],qty:1});
-saveCart();document.getElementById('modal').classList.remove('open');toast(cur.name+' added to cart')}
-function saveCart(){localStorage.setItem('pvh_cart',JSON.stringify(cart));
-document.getElementById('cc').textContent=cart.reduce((a,x)=>a+x.qty,0);
-document.getElementById('ct').textContent=cart.reduce((a,x)=>a+x.qty*x.price,0);
-document.getElementById('total').textContent=cart.reduce((a,x)=>a+x.qty*x.price,0);
-document.getElementById('cartItems').innerHTML=cart.length?cart.map((x,i)=>`<div class="ci"><div><b>${x.name}</b><br><small>${x.size} · Rs. ${x.price}</small></div>
-<div class="qty"><button onclick="chg(${i},-1)">−</button> ${x.qty} <button onclick="chg(${i},1)">+</button></div><b>Rs. ${x.qty*x.price}</b></div>`).join(''):'<p style="color:#888">Cart is empty. Add something tasty from the menu.</p>'}
+function card(x){
+ return `<article class="card reveal in">
+ <div class="card-img"><img src="${x.img}" alt="${x.name}" loading="lazy">
+ <span class="tag">${x.tag}</span><span class="off">50% OFF</span></div>
+ <div class="card-b"><h3>${x.name}</h3><p>${x.desc}</p>
+ <div class="card-row"><div class="price"><small>Starting at</small><b>${money(x.sizes[0][1])}</b></div>
+ <button class="add" onclick="detail('${x.id}')">${icon('i-plus')}Add</button></div></div></article>`;
+}
+function renderCats(){
+ $('cats').innerHTML=cats.map(c=>`<button class="cat ${c===cat?'on':''}" onclick="setCat('${c}')"><span class="cat-ic">${icon(CAT_ICONS[c])}</span>${c}</button>`).join('');
+}
+function setCat(c){cat=c;renderCats();renderMenu()}
+function renderMenu(){
+ const list=MENU.filter(x=>(cat==='All'||x.cat===cat)&&(x.name+' '+x.desc+' '+x.cat).toLowerCase().includes(query));
+ $('grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Nothing matched your search. Try pizza, burger or shawarma.</div>';
+}
+$('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderMenu()});
+$('dealGrid').innerHTML=DEALS.map(card).join('');
+
+/* faq */
+$('faq').innerHTML='<div class="reveal"><span class="kicker">Good to Know</span><h2>Questions, answered.</h2></div>'+
+ FAQ.map(f=>`<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">${f[0]}${icon('i-chev')}</button>
+ <div class="faq-a"><p>${f[1]}</p></div></div>`).join('');
+function toggleFaq(btn){
+ const item=btn.parentElement,a=item.querySelector('.faq-a'),open=item.classList.contains('open');
+ document.querySelectorAll('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight='0'});
+ if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+}
+
+/* product detail */
+let cur=null,curSize=0,curQty=1,curAddons=new Set();
+const ADDONS=[['Extra Cheese',150],['Extra Chicken',200],['Extra Sauce',50],['Less Spicy',0]];
+function detail(id){cur=ALL.find(x=>x.id===id);curSize=0;curQty=1;curAddons=new Set();drawDetail();$('modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeDetail(){$('modal').classList.remove('open');document.body.style.overflow=''}
+function detailTotal(){return (cur.sizes[curSize][1]+[...curAddons].reduce((a,i)=>a+ADDONS[i][1],0))*curQty}
+function drawDetail(){
+ $('mbox').innerHTML=`
+ <div class="mbox-img"><img src="${cur.img}" alt="${cur.name}"><span class="tag">${cur.tag}</span>
+ <button class="xbtn" onclick="closeDetail()" aria-label="Close">${icon('i-x')}</button></div>
+ <div class="mbox-b">
+ <span class="kicker">${cur.cat}</span>
+ <h3>${cur.name}</h3><p class="desc">${cur.desc}</p>
+ <div class="opt-title">Choose Size <small>Flat 50% OFF applied</small></div>
+ <div class="sizes">${cur.sizes.map((s,i)=>`<button class="size ${i===curSize?'on':''}" onclick="curSize=${i};drawDetail()">
+ <span>${s[0]}<small>${s[2]||''}</small></span><span class="s-price">${money(s[1])}</span></button>`).join('')}</div>
+ <div class="opt-title">Make It Yours <small>Optional</small></div>
+ <div class="addons">${ADDONS.map((a,i)=>`<button class="addon ${curAddons.has(i)?'on':''}" onclick="toggleAddon(${i})">${a[0]}${a[1]?' +'+money(a[1]):''}</button>`).join('')}</div>
+ <div class="mbox-foot">
+ <div class="qty"><button onclick="chgQty(-1)" aria-label="Decrease quantity">${icon('i-minus')}</button><span>${curQty}</span><button onclick="chgQty(1)" aria-label="Increase quantity">${icon('i-plus')}</button></div>
+ <button class="addbig" onclick="addCart()">${icon('i-bag')}Add to Cart · ${money(detailTotal())}</button>
+ </div>
+ <p class="fine">Home delivery in 45 minutes · Queen Road, Sargodha · Cash on delivery</p>
+ </div>`;
+}
+function toggleAddon(i){curAddons.has(i)?curAddons.delete(i):curAddons.add(i);drawDetail()}
+function chgQty(d){curQty=Math.max(1,Math.min(20,curQty+d));drawDetail()}
+
+/* cart */
+function addCart(){
+ const s=cur.sizes[curSize];
+ const addons=[...curAddons].map(i=>ADDONS[i]);
+ const unit=s[1]+addons.reduce((a,x)=>a+x[1],0);
+ const label=cur.name+(addons.length?' ('+addons.map(a=>a[0]).join(', ')+')':'');
+ const key=cur.id+'_'+s[0]+'_'+addons.map(a=>a[0]).join('-');
+ const f=cart.find(x=>x.key===key);
+ if(f)f.qty+=curQty;else cart.push({key,name:label,size:s[0],price:unit,qty:curQty,img:cur.img});
+ saveCart(true);closeDetail();toast(cur.name+' added to your cart');
+}
+function cartCount(){return cart.reduce((a,x)=>a+x.qty,0)}
+function cartTotal(){return cart.reduce((a,x)=>a+x.qty*x.price,0)}
+function saveCart(pop){
+ localStorage.setItem('pvh_cart',JSON.stringify(cart));
+ const badge=$('bbBadge');badge.textContent=cartCount();
+ badge.classList.toggle('show',cartCount()>0);
+ if(pop){badge.classList.remove('pop');void badge.offsetWidth;badge.classList.add('pop')}
+ $('subTotal').textContent=cartTotal().toLocaleString('en-PK');
+ $('grandTotal').textContent=cartTotal().toLocaleString('en-PK');
+ $('checkoutBox').style.display=cart.length?'block':'none';
+ $('cartItems').innerHTML=cart.length?cart.map((x,i)=>`
+ <div class="ci"><img src="${x.img}" alt="${x.name}">
+ <div class="ci-main"><b>${x.name}</b><small>${x.size} · ${money(x.price)}</small>
+ <div class="qty" style="margin-top:8px"><button onclick="chg(${i},-1)" aria-label="Decrease">${icon('i-minus')}</button><span>${x.qty}</span><button onclick="chg(${i},1)" aria-label="Increase">${icon('i-plus')}</button></div></div>
+ <span class="ci-price">${money(x.qty*x.price)}</span></div>`).join('')
+ :`<div class="cart-empty"><div class="big-ic">${icon('i-bag')}</div>
+ <b style="color:var(--ink);font-size:17px">Your cart is empty</b>
+ <p style="margin-top:7px;line-height:1.6">Add something hot and loaded<br>from the menu.</p></div>`;
+}
 function chg(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);saveCart()}
-function openCart(){saveCart();document.getElementById('drawer').classList.add('open')}
-function closeCart(){document.getElementById('drawer').classList.remove('open')}
-function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
-function getLoc(){navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{loc=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;document.getElementById('locmsg').textContent='Live location attached.'},()=>toast('Location permission denied')):toast('Location not supported')}
-function placeOrder(){const n=cname.value.trim(),ph=cphone.value.trim(),ad=caddr.value.trim();
-if(!cart.length)return toast('Cart is empty');if(!n||!ph||!ad)return toast('Name, number and address required');
-const total=cart.reduce((a,x)=>a+x.qty*x.price,0),id='PVH'+Date.now().toString().slice(-6);
-const order={id,name:n,phone:ph,address:ad,loc,items:cart,total,status:'Pending',time:new Date().toLocaleString()};
-const orders=JSON.parse(localStorage.getItem('pvh_orders')||'[]');orders.unshift(order);localStorage.setItem('pvh_orders',JSON.stringify(orders));
-let msg=`*New Order — Pizza Viza Hut*\nOrder ID: ${id}\nName: ${n}\nPhone: ${ph}\nAddress: ${ad}\n${loc?'Location: '+loc+'\n':''}\nItems:\n`+cart.map(x=>`• ${x.name} (${x.size}) x${x.qty} = Rs. ${x.qty*x.price}`).join('\n')+`\n\n*Total: Rs. ${total}*`;
-cart=[];saveCart();closeCart();renderOrders();toast('Order placed — opening WhatsApp');
-window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');scrollToId('myorders')}
-function renderOrders(){const o=JSON.parse(localStorage.getItem('pvh_orders')||'[]');
-document.getElementById('orders').innerHTML=o.length?o.map(x=>`<div class="box" style="margin-bottom:12px"><div class="row"><b>${x.id}</b><span class="badge">${x.status}</span></div>
-<p style="color:#666;margin:8px 0">${x.items.map(i=>i.name+' ('+i.size+') x'+i.qty).join(', ')}</p>
-<div class="row"><span>${x.time}</span><b>Rs. ${x.total}</b></div></div>`).join(''):'<p style="color:#888">No orders yet on this phone.</p>'}
+function openCart(){saveCart();$('overlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeCart(){$('overlay').classList.remove('open');document.body.style.overflow=''}
+$('bbCart').addEventListener('click',openCart);
+$('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeCart()});
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeDetail()}});
+$('orderType').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#orderType button').forEach(x=>x.classList.toggle('on',x===b));
+ orderType=b.dataset.type;
+});
+function toast(t){$('toastText').textContent=t;const e=$('toast');e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2400)}
+function getLoc(){
+ if(!navigator.geolocation)return toast('Location is not supported on this phone');
+ toast('Getting your live location...');
+ navigator.geolocation.getCurrentPosition(
+  p=>{loc=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;$('locmsg').textContent='Live location attached to your order.';toast('Live location attached')},
+  ()=>toast('Location permission denied — address is enough'));
+}
+function placeOrder(){
+ const n=$('cname').value.trim(),ph=$('cphone').value.trim(),ad=$('caddr').value.trim(),note=$('cnote').value.trim();
+ if(!cart.length)return toast('Your cart is empty — add something tasty first');
+ if(!n)return toast('Please write your name');
+ if(ph.replace(/\D/g,'').length<10)return toast('Please write a correct mobile number');
+ if(orderType==='Home Delivery'&&!ad)return toast('Please write your delivery address');
+ const total=cartTotal(),id='PVH'+Date.now().toString().slice(-6);
+ const order={id,name:n,phone:ph,address:ad,note,type:orderType,loc,items:cart.map(x=>({...x})),total,status:'Pending',time:new Date().toLocaleString('en-PK')};
+ const orders=JSON.parse(localStorage.getItem('pvh_orders')||'[]');
+ orders.unshift(order);localStorage.setItem('pvh_orders',JSON.stringify(orders));
+ const msg=`*New Order — Pizza Viza Hut*\nOrder ID: ${id}\nType: ${orderType}\nName: ${n}\nPhone: ${ph}\n${ad?'Address: '+ad+'\n':''}${note?'Note: '+note+'\n':''}${loc?'Live Location: '+loc+'\n':''}\nItems:\n`
+  +cart.map(x=>`- ${x.name} (${x.size}) x${x.qty} = ${money(x.qty*x.price)}`).join('\n')
+  +`\n\n*Total: ${money(total)}*\nPayment: Cash on ${orderType==='Home Delivery'?'delivery':'pickup'}`;
+ cart=[];saveCart();closeCart();renderOrders();
+ toast('Order placed — opening WhatsApp');
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
+ setTimeout(()=>document.getElementById('myorders').scrollIntoView({behavior:'smooth'}),350);
+}
+
+/* my orders */
+function renderOrders(){
+ const o=JSON.parse(localStorage.getItem('pvh_orders')||'[]');
+ const steps=['Pending','Approved','Processing'];
+ $('orders').innerHTML=o.length?o.map(x=>{
+  const idx=Math.max(0,steps.indexOf(x.status));
+  return `<div class="order-card">
+  <div class="order-top"><b>Order ${x.id}</b><span class="status ${x.status.toLowerCase()}">${x.status}</span></div>
+  <div class="track">${steps.map((s,i)=>`<div class="track-step ${i<=idx?'done':''}">${s}</div>`).join('')}</div>
+  <p class="order-items">${x.items.map(i=>`${i.name} (${i.size}) x${i.qty}`).join(' · ')}</p>
+  <div class="order-foot"><span>${x.type||'Home Delivery'} · ${x.time}</span><b>${money(x.total)}</b></div></div>`;
+ }).join('')
+ :`<div class="order-card" style="text-align:center;color:var(--mut);padding:38px 22px">
+ <div class="big-ic" style="width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:#fff0dc;color:var(--red);display:grid;place-items:center">${icon('i-receipt')}</div>
+ <b style="color:var(--ink);font-size:17px">No orders yet on this phone</b>
+ <p style="margin-top:7px;line-height:1.6">Your first order will appear here<br>with live status.</p></div>`;
+}
+
+/* bottom bar navigation + active state */
+document.querySelectorAll('.bb-btn[data-go]').forEach(b=>b.addEventListener('click',()=>{
+ const id=b.dataset.go;
+ if(id==='top')window.scrollTo({top:0,behavior:'smooth'});
+ else document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}));
+const spy=new IntersectionObserver(es=>{
+ es.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('.bb-btn[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===e.target.id));
+ }});
+},{rootMargin:'-38% 0px -52% 0px'});
+['menu','deals','myorders'].forEach(id=>spy.observe(document.getElementById(id)));
+window.addEventListener('scroll',()=>{
+ if(window.scrollY<320)document.querySelectorAll('.bb-btn[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go==='top'));
+},{passive:true});
+
+/* reveal on scroll */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>ro.observe(e));
+
 renderCats();renderMenu();saveCart();renderOrders();
-document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.target.classList.remove('open')};
-</script></body></html>
+</script>
+</body></html>

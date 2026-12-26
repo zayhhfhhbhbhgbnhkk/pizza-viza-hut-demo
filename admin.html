@@ -1,21 +1,128 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pizza Viza Hut — Admin</title><style>*{box-sizing:border-box;font-family:system-ui,Arial}body{background:#fff8f0;margin:0;padding:20px}
-.wrap{max-width:900px;margin:auto}h1{color:#7f1d1d}.box{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 6px 24px #0001}
-button{border:0;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer;margin:4px}
-.p{background:#fef3c7}.a{background:#dcfce7}.pr{background:#dbeafe}input{padding:13px;border:1.5px solid #ddd;border-radius:12px;width:100%;max-width:320px}
-.badge{background:#facc15;padding:5px 12px;border-radius:999px;font-weight:900;font-size:12px}</style></head><body><div class="wrap">
-<div id="login"><h1>Pizza Viza Hut — Admin</h1><p>Enter admin PIN to see live orders.</p>
-<input id="pin" type="password" placeholder="Admin PIN"><button class="a" onclick="login()">Open Admin</button>
-<p style="color:#888;font-size:13px">Demo PIN is shared by Musa Store with the owner only.</p></div>
-<div id="panel" style="display:none"><h1>Live Orders</h1><p>Pending → Approved → Processing. Orders placed on this device appear here in demo; final version syncs all phones.</p><div id="list"></div></div>
-</div><script>
-function login(){if(pin.value!=='1234')return alert('Wrong PIN');loginDiv()}
-function loginDiv(){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';render()}
-function render(){const o=JSON.parse(localStorage.getItem('pvh_orders')||'[]');
-document.getElementById('list').innerHTML=o.length?o.map((x,i)=>`<div class="box"><b>${x.id}</b> <span class="badge">${x.status}</span>
-<p>${x.name} · ${x.phone}<br>${x.address}${x.loc?'<br><a href="'+x.loc+'" target="_blank">Live location</a>':''}</p>
-<p>${x.items.map(j=>j.name+' ('+j.size+') x'+j.qty).join(', ')}</p><b>Total Rs. ${x.total}</b> · ${x.time}<br>
-<button class="p" onclick="set(${i},'Pending')">Pending</button><button class="a" onclick="set(${i},'Approved')">Approved</button><button class="pr" onclick="set(${i},'Processing')">Processing</button>
-<a href="https://wa.me/${x.phone.replace(/\D/g,'').replace(/^0/,'92')}" target="_blank"><button>WhatsApp Customer</button></a></div>`).join(''):'<div class="box">No orders yet.</div>'}
-function set(i,s){const o=JSON.parse(localStorage.getItem('pvh_orders')||'[]');o[i].status=s;localStorage.setItem('pvh_orders',JSON.stringify(o));render()}
-</script></body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizza Viza Hut — Admin Panel</title>
+<style>
+:root{--ink:#1c1008;--dark:#140b06;--red:#c81e1e;--red2:#8f1212;--amber:#f5b301;--cream:#fff7ec;--mut:#7a6a5e;--line:#f0e2d2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--ink);min-height:100dvh}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:960px;margin:auto;padding:26px 18px 60px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:54px;height:54px;border-radius:16px;background:radial-gradient(circle at 32% 28%,#e8452c,var(--red) 58%,var(--red2));display:grid;place-items:center;box-shadow:0 10px 24px rgba(200,30,30,.35),inset 0 0 0 2px rgba(255,255,255,.25);color:#fff}
+.logo-mark .ic{width:33px;height:33px}
+.logo b{font-size:22px;font-weight:950;letter-spacing:-.02em}
+.logo b span{color:var(--red)}
+.logo small{display:block;font-size:10.5px;font-weight:850;letter-spacing:.24em;color:var(--amber);text-transform:uppercase;margin-top:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 16px 40px rgba(80,30,0,.12);margin-top:26px}
+.login{max-width:440px;margin:9dvh auto 0;text-align:center}
+.login .logo{justify-content:center}
+.login h1{font-size:27px;font-weight:950;margin:22px 0 8px}
+.login p{color:var(--mut);line-height:1.6;font-size:14.5px}
+input{width:100%;padding:16px;border:1.5px solid var(--line);border-radius:15px;font:inherit;font-size:17px;text-align:center;letter-spacing:.3em;margin:22px 0 13px;outline:none}
+input:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(245,179,1,.18)}
+.btn{width:100%;padding:17px;border:0;border-radius:15px;background:var(--red);color:#fff;font:inherit;font-weight:950;font-size:16px;cursor:pointer;box-shadow:0 14px 30px rgba(200,30,30,.32);transition:.2s}
+.btn:hover{background:var(--dark)}
+.fine{font-size:12.5px;color:var(--mut);margin-top:15px;line-height:1.55}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.refresh{display:flex;align-items:center;gap:9px;background:var(--dark);color:#fff;border:0;padding:13px 20px;border-radius:999px;font:inherit;font-weight:900;cursor:pointer}
+.refresh .ic{width:18px;height:18px;color:var(--amber)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin-top:24px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 10px 26px rgba(80,30,0,.08)}
+.stat small{display:block;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.stat b{display:block;font-size:31px;font-weight:950;margin-top:7px}
+.stat b span{color:var(--red)}
+.note{background:#fff7e0;border:1px dashed #eccfa5;border-radius:16px;padding:16px 19px;color:#7c5a16;font-size:13.5px;line-height:1.6;margin-top:18px}
+.order{background:#fff;border:1px solid var(--line);border-radius:21px;padding:23px;box-shadow:0 12px 30px rgba(80,30,0,.09);margin-top:17px}
+.order-top{display:flex;justify-content:space-between;gap:13px;flex-wrap:wrap;align-items:center}
+.order-top b{font-size:18px;font-weight:950}
+.badge{background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:950;letter-spacing:.1em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.badge.approved{background:#dcfce7;color:#166534}.badge.processing{background:#dbeafe;color:#1e40af}
+.meta{color:var(--mut);font-size:14px;line-height:1.7;margin-top:11px}
+.meta a{color:var(--red);font-weight:850}
+.items{margin-top:13px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:13px 0;display:grid;gap:8px}
+.items div{display:flex;justify-content:space-between;gap:14px;font-size:14.5px}
+.items span:last-child{font-weight:900;white-space:nowrap}
+.total{display:flex;justify-content:space-between;margin-top:14px;font-size:17px;font-weight:950}
+.total span:last-child{color:var(--red)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.actions button,.actions a{border:0;padding:12px 18px;border-radius:999px;font:inherit;font-weight:900;font-size:13.5px;cursor:pointer;text-decoration:none;transition:.18s}
+.s-pending{background:#fef3c7;color:#92400e}.s-approved{background:#dcfce7;color:#166534}.s-processing{background:#dbeafe;color:#1e40af}
+.actions button.on{outline:2.5px solid currentColor;outline-offset:2px}
+.wa{background:#128c4a;color:#fff;margin-left:auto}
+.empty{text-align:center;color:var(--mut);padding:52px 20px;line-height:1.65}
+.empty b{color:var(--ink);font-size:18px}
+@media(max-width:560px){.wa{margin-left:0}.card{padding:22px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-pizza" viewBox="0 0 24 24"><path d="M12 21 3.5 5.2A15.5 15.5 0 0 1 20.5 5.2Z"/><path d="M3.5 5.2a15.5 15.5 0 0 1 17 0"/><circle cx="10" cy="10" r="1.6"/><circle cx="14.5" cy="13.5" r="1.6"/><circle cx="11.5" cy="16.5" r="1.3"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5V8h-4.5"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+<div class="card login" id="loginBox">
+<div class="logo"><span class="logo-mark"><svg class="ic"><use href="#i-pizza"/></svg></span>
+<span style="text-align:left"><b>PIZZA <span>VIZA</span> HUT</b><small>Admin Panel</small></span></div>
+<h1>Owner Login</h1>
+<p>Enter your admin PIN to see live orders, approve them and move them to processing.</p>
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN" aria-label="Admin PIN">
+<button class="btn" onclick="login()">Open Admin Panel</button>
+<p class="fine">Demo PIN is shared by Musa Store with the owner only.<br>Never share your PIN with anyone.</p>
+</div>
+
+<div id="panel" style="display:none">
+<div class="top">
+<div class="logo"><span class="logo-mark"><svg class="ic"><use href="#i-pizza"/></svg></span>
+<span><b>PIZZA <span>VIZA</span> HUT</b><small>Live Orders · Admin</small></span></div>
+<button class="refresh" onclick="render()"><svg class="ic"><use href="#i-refresh"/></svg>Refresh Orders</button>
+</div>
+<div class="stats" id="stats"></div>
+<div class="note">Demo note: orders placed on this same phone/browser appear here. In the final website, orders from every customer phone sync live into this panel, and the customer sees Pending, Approved and Processing on their own phone.</div>
+<div id="list"></div>
+</div>
+</div>
+
+<script>
+const money=n=>'Rs. '+Number(n).toLocaleString('en-PK');
+function orders(){return JSON.parse(localStorage.getItem('pvh_orders')||'[]')}
+function login(){
+ if(document.getElementById('pin').value!=='1234')return alert('Wrong PIN. Please try again.');
+ document.getElementById('loginBox').style.display='none';
+ document.getElementById('panel').style.display='block';
+ render();
+}
+document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+function render(){
+ const o=orders();
+ const sum=s=>o.filter(x=>x.status===s).length;
+ const revenue=o.reduce((a,x)=>a+x.total,0);
+ document.getElementById('stats').innerHTML=`
+ <div class="stat"><small>Total Orders</small><b>${o.length}</b></div>
+ <div class="stat"><small>Pending</small><b>${sum('Pending')}</b></div>
+ <div class="stat"><small>Approved</small><b>${sum('Approved')}</b></div>
+ <div class="stat"><small>Processing</small><b>${sum('Processing')}</b></div>
+ <div class="stat"><small>Order Value</small><b><span>Rs.</span> ${revenue.toLocaleString('en-PK')}</b></div>`;
+ document.getElementById('list').innerHTML=o.length?o.map((x,i)=>{
+  const waNum=x.phone.replace(/\D/g,'').replace(/^0/,'92');
+  return `<article class="order">
+  <div class="order-top"><b>Order ${x.id}</b><span class="badge ${x.status.toLowerCase()}">${x.status}</span></div>
+  <p class="meta"><b style="color:var(--ink)">${x.name}</b> · ${x.phone}<br>
+  ${x.type||'Home Delivery'}${x.address?' · '+x.address:''}<br>
+  ${x.note?'Note: '+x.note+'<br>':''}${x.time}
+  ${x.loc?'<br><a href="'+x.loc+'" target="_blank" rel="noopener">Open customer live location</a>':''}</p>
+  <div class="items">${x.items.map(j=>`<div><span>${j.name} (${j.size}) x${j.qty}</span><span>${money(j.qty*j.price)}</span></div>`).join('')}</div>
+  <div class="total"><span>Total — Cash on ${x.type==='Pickup from Restaurant'?'pickup':'delivery'}</span><span>${money(x.total)}</span></div>
+  <div class="actions">
+  ${['Pending','Approved','Processing'].map(s=>`<button class="s-${s.toLowerCase()} ${x.status===s?'on':''}" onclick="setStatus(${i},'${s}')">${s}</button>`).join('')}
+  <a class="wa" href="https://wa.me/${waNum}" target="_blank" rel="noopener">WhatsApp Customer</a>
+  </div></article>`;
+ }).join('')
+ :'<div class="card empty"><b>No orders yet</b><br>New online orders will appear here the moment a customer confirms.</div>';
+}
+function setStatus(i,s){
+ const o=orders();o[i].status=s;
+ localStorage.setItem('pvh_orders',JSON.stringify(o));
+ render();
+}
+</script>
+</body></html>
