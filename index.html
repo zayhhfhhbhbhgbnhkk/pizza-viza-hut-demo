@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizza Viza Hut — Queen Road, Sargodha | Demo Website</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Arial,sans-serif}body{background:#fff8f0;color:#241611}
+a{color:inherit;text-decoration:none}button{cursor:pointer;border:0}
+.demo{background:#111;color:#fff;text-align:center;padding:9px 12px;font-size:13px;font-weight:700;position:sticky;top:0;z-index:60}
+.demo a{color:#ffd166;text-decoration:underline}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+header{background:#fff;box-shadow:0 2px 18px #0001;position:sticky;top:37px;z-index:50}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}.nav img{width:74px;height:52px;object-fit:cover;border-radius:12px}
+.brand b{font-size:22px;color:#b91c1c}.brand span{display:block;font-size:12px;color:#777}
+.nav nav{margin-left:auto;display:flex;gap:18px;font-weight:700;font-size:14px}
+.call{background:#b91c1c;color:#fff;padding:11px 16px;border-radius:999px;font-weight:800}
+.hero{background:linear-gradient(120deg,#1a0b06,#7f1d1d 55%,#ea580c);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:44px 16px}
+.badge{display:inline-block;background:#facc15;color:#111;padding:7px 12px;border-radius:999px;font-weight:900}
+h1{font-size:52px;line-height:1.02;margin:16px 0}h1 em{color:#facc15;font-style:normal}
+.hero p{font-size:18px;opacity:.92;line-height:1.6}
+.cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.btn{background:#facc15;color:#111;padding:14px 22px;border-radius:999px;font-weight:900}
+.btn.ghost{background:#ffffff22;color:#fff;border:1px solid #fff6}
+.hero img{width:100%;border-radius:28px;box-shadow:0 24px 60px #0008;aspect-ratio:4/3;object-fit:cover}
+.stats{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}.stats b{font-size:24px;display:block}.stats span{font-size:12px;opacity:.85}
+section{padding:46px 0}h2{font-size:34px;color:#7f1d1d}.sub{color:#777;margin:8px 0 22px}
+.cats{display:flex;gap:10px;overflow:auto;padding-bottom:8px}
+.cat{white-space:nowrap;background:#fff;border:2px solid #fee2e2;padding:12px 18px;border-radius:999px;font-weight:800}
+.cat.on{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #7f1d1d14;transition:.25s}.card:hover{transform:translateY(-4px)}
+.card img{width:100%;height:160px;object-fit:cover}.card .b{padding:16px}.card h3{font-size:18px}.card p{color:#777;font-size:13px;line-height:1.5;margin:7px 0;min-height:38px}
+.price{font-weight:900;color:#b91c1c;font-size:19px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.add{background:#b91c1c;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800}
+.deals{background:#1a0b06;color:#fff}.deals h2{color:#facc15}.deals .sub{color:#ddd}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.box{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 28px #0001}.box b{color:#b91c1c}
+footer{background:#111;color:#ddd;padding:36px 0 110px}footer b{color:#fff}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;background:#111;color:#fff;border-radius:999px;display:flex;gap:4px;padding:8px;z-index:70;box-shadow:0 14px 40px #0005}
+.bottom button{background:transparent;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800}.bottom .cartb{background:#facc15;color:#111}
+.drawer{position:fixed;inset:0;background:#0008;z-index:80;display:none}.drawer.open{display:block}
+.panel{position:absolute;right:0;top:0;height:100%;width:min(440px,94vw);background:#fff;overflow:auto;padding:22px}
+.panel h3{font-size:24px;margin-bottom:14px}.x{float:right;background:#fee2e2;width:38px;height:38px;border-radius:50%;font-weight:900}
+.ci{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.qty button{width:28px;height:28px;border-radius:50%;background:#fee2e2;font-weight:900}
+input,textarea,select{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:12px;margin:7px 0 12px;font-size:15px}
+label{font-weight:800;font-size:13px}.order{width:100%;background:#128c4a;color:#fff;padding:16px;border-radius:14px;font-weight:900;font-size:16px}
+.modal{position:fixed;inset:0;background:#000a;z-index:90;display:none;place-items:center;padding:16px}.modal.open{display:grid}
+.mbox{background:#fff;border-radius:24px;max-width:520px;width:100%;overflow:hidden;max-height:92vh;overflow-y:auto}
+.mbox img{width:100%;height:240px;object-fit:cover}.mbox .b{padding:22px}
+.size{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.size button{padding:10px 14px;border-radius:999px;background:#fff1f2;font-weight:800;border:2px solid #fecdd3}
+.size button.on{background:#b91c1c;color:#fff}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:999px;z-index:99;display:none;font-weight:800}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding:30px 16px}h1{font-size:40px}.nav nav{display:none}header{top:55px}.brand b{font-size:18px}}
+</style></head><body>
+<div class="demo">DEMO WEBSITE — Final version will be on your own domain &nbsp;|&nbsp; <a href="https://wa.me/923114033546" target="_blank">Create Your Website: 0311 4033546</a></div>
+<header><div class="wrap nav"><img src="logo.jpg" alt="Pizza Viza Hut logo"><div class="brand"><b>Pizza Viza Hut</b><span>Unique Name in the Pizza World · Sargodha</span></div>
+<nav><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#visit">Visit Us</a><a href="#myorders">My Orders</a></nav>
+<a class="call" href="tel:+923006556940">Call / WhatsApp</a></div></header>
+
+<div class="hero"><div class="wrap"><div>
+<span class="badge">FLAT 50% OFF — 2026</span>
+<h1>Hot, loaded &amp; <em>unbreakably tasty</em> pizza, delivered in 45 minutes.</h1>
+<p>Queen Road Branch Family Hall, Alif Chowk Shaheen Park, Sargodha. Pizzas from Rs. 350, zinger burgers, shawarma, wings, pasta and family deals — order online, we confirm on WhatsApp.</p>
+<div class="cta"><a class="btn" href="#menu">Order Now</a><a class="btn ghost" href="#deals">See Family Deals</a></div>
+<div class="stats"><div><b>45 min</b><span>Home delivery</span></div><div><b>Rs. 350</b><span>Pizza starting</span></div><div><b>50% OFF</b><span>Flat — 2026</span></div><div><b>Family Hall</b><span>Queen Road branch</span></div></div>
+</div><img src="images/hero-pizza.jpg" alt="Pizza Viza Hut pizza"></div></div>
+
+<section id="menu"><div class="wrap"><h2>Our Menu</h2><p class="sub">Tap any item for full detail, choose your size, add to cart. All prices are our real menu prices.</p>
+<div class="cats" id="cats"></div><div class="grid" id="grid" style="margin-top:18px"></div></div></section>
+
+<section class="deals" id="deals"><div class="wrap"><h2>Family Deals</h2><p class="sub">Student, Special, Zinger, Golden and Big deals — built for families and friends.</p>
+<div class="grid" id="dealGrid"></div></div></section>
+
+<section id="visit"><div class="wrap"><h2>Visit Us</h2><p class="sub">Dine in with family, or get it delivered hot at home.</p>
+<div class="info">
+<div class="box"><b>Address</b><p>Queen Road Branch Family Hall<br>Alif Chowk, Shaheen Park, Sargodha</p></div>
+<div class="box"><b>Order / WhatsApp</b><p>Cell &amp; WhatsApp: 0300-6556940<br>Tel: 048-3740740 · 048-3741140</p></div>
+<div class="box"><b>Home Delivery</b><p>Just 45 minutes. Order online here or call us — fresh and hot at your door.</p></div>
+<div class="box"><b>For Complaints</b><p>Call &amp; WhatsApp: 0322-7745940<br>Your feedback makes us better.</p></div>
+</div></div></section>
+
+<section id="myorders"><div class="wrap"><h2>My Orders</h2><p class="sub">Your orders on this phone, with live status from the restaurant.</p><div id="orders"></div></div></section>
+
+<footer><div class="wrap"><b>Pizza Viza Hut</b> — Unique Name in the Pizza World<br>
+Queen Road, Alif Chowk, Shaheen Park, Sargodha · 0300-6556940 · 048-3740740<br><br>
+<span style="opacity:.7">Demo website preview. Final website will carry your own domain, full menu photos and online ordering.</span></div></footer>
+
+<div class="bottom"><button onclick="scrollToId('menu')">Menu</button><button onclick="scrollToId('deals')">Deals</button><button class="cartb" onclick="openCart()">Cart (<span id="cc">0</span>) · Rs. <span id="ct">0</span></button><button onclick="scrollToId('myorders')">Orders</button></div>
+
+<div class="drawer" id="drawer"><div class="panel"><button class="x" onclick="closeCart()">✕</button><h3>Your Cart &amp; Checkout</h3>
+<div id="cartItems"></div>
+<div class="row" style="font-size:19px;font-weight:900;margin:16px 0"><span>Total</span><span>Rs. <span id="total">0</span></span></div>
+<label>Your Name</label><input id="cname" placeholder="e.g. Ahmed Raza">
+<label>Mobile / WhatsApp Number</label><input id="cphone" placeholder="03xx-xxxxxxx">
+<label>Delivery Address</label><textarea id="caddr" rows="2" placeholder="House, street, area, city"></textarea>
+<button class="add" style="width:100%;margin-bottom:12px;background:#111" onclick="getLoc()">Use My Live Location</button>
+<div id="locmsg" style="font-size:13px;color:#128c4a;font-weight:700;margin-bottom:10px"></div>
+<button class="order" onclick="placeOrder()">Confirm Order on WhatsApp</button>
+<p style="font-size:12px;color:#888;margin-top:10px">Order goes to Pizza Viza Hut WhatsApp 0300-6556940 and restaurant admin. Once confirmed, order cannot be cancelled online — call 0300-6556940 for any change.</p>
+</div></div>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA='923006556940';
+const PIZZA_SIZES=[['Size 7"',350],['Size 10"',730],['Size 13"',1000],['Size 16"',1750]];
+const SPECIAL_SIZES=[['Size 7"',390],['Size 10"',850],['Size 13"',1090]];
+const NEW_SIZES=[['Size 7"',450],['Size 10"',890],['Size 13"',1250]];
+const MENU=[
+{id:'cs',cat:'Pizza',name:'Chicken Supreme',desc:'Cheese, spicy chicken, onion, green pepper, olives, mushroom.',img:'images/hero-pizza.jpg',sizes:PIZZA_SIZES},
+{id:'cf',cat:'Pizza',name:'Chicken Fajita',desc:'Cheese, fajita chicken, olives, mushrooms, capsicum, onions.',img:'images/pizza2.jpg',sizes:PIZZA_SIZES},
+{id:'cb',cat:'Pizza',name:'Chicken BAR. B. Q',desc:'Tikka boti, onion, hot chilli cheese — smoky BBQ taste.',img:'images/hero-pizza.jpg',sizes:PIZZA_SIZES},
+{id:'hs',cat:'Pizza',name:'Hot & Spicy Pizza',desc:'Cheese, onion, hot chilly, hot sauce. For spice lovers.',img:'images/pizza2.jpg',sizes:PIZZA_SIZES},
+{id:'vg',cat:'Pizza',name:'Vegeterian',desc:'Cheese, onion, green pepper, olives, mushrooms, tomato.',img:'images/hero-pizza.jpg',sizes:PIZZA_SIZES},
+{id:'cm',cat:'Pizza',name:'Chilly Maxican',desc:'Cheese, green chilly, ring of onion, capsicum, chicken.',img:'images/pizza2.jpg',sizes:PIZZA_SIZES},
+{id:'pvs',cat:'Special Pizza',name:'Pizza Vizza Special',desc:'Our signature special flavour, loaded topping.',img:'images/hero-pizza.jpg',sizes:SPECIAL_SIZES},
+{id:'ach',cat:'Special Pizza',name:'Achari Special',desc:'Tangy achari taste with loaded chicken and cheese.',img:'images/pizza2.jpg',sizes:SPECIAL_SIZES},
+{id:'mal',cat:'Special Pizza',name:'Malai Boti Special',desc:'Creamy malai boti, soft cheese, rich flavour.',img:'images/hero-pizza.jpg',sizes:SPECIAL_SIZES},
+{id:'beh',cat:'New Arrival',name:'Behari Kabab Pizza',desc:'New arrival — behari kabab pieces on cheesy base.',img:'images/pizza2.jpg',sizes:NEW_SIZES},
+{id:'roy',cat:'New Arrival',name:'Royal Crust Pizza',desc:'New arrival royal crust, extra loaded edges.',img:'images/hero-pizza.jpg',sizes:NEW_SIZES},
+{id:'cst',cat:'New Arrival',name:'Cheese Stuff Crust Pizza',desc:'Cheese stuffed inside the crust — every bite cheesy.',img:'images/pizza2.jpg',sizes:NEW_SIZES},
+{id:'cho',cat:'Special Pizza',name:'Special Choras Pizza — Double Topping',desc:'Any flavour, double topping. Small / Medium / Large.',img:'images/hero-pizza.jpg',sizes:[['Small',500],['Medium',950],['Large',1450]]},
+{id:'zb',cat:'Burgers',name:'Zinger Burger',desc:'Crispy zinger fillet, fresh bun, special sauce.',img:'images/burger.jpg',sizes:[['Regular',290]]},
+{id:'szb',cat:'Burgers',name:'Senior Zinger Burger',desc:'Bigger zinger, more crunch, more taste.',img:'images/burger.jpg',sizes:[['Regular',360]]},
+{id:'tb',cat:'Burgers',name:'Tower Burger',desc:'Tower stacked burger for big hunger.',img:'images/burger.jpg',sizes:[['Regular',400]]},
+{id:'csh',cat:'Shawarma',name:'Chicken Shawarma',desc:'Juicy chicken shawarma with garlic sauce.',img:'images/shawarma.jpg',sizes:[['Regular',200]]},
+{id:'zsh',cat:'Shawarma',name:'Zinger Shawarma',desc:'Crispy zinger wrapped shawarma style.',img:'images/shawarma.jpg',sizes:[['Regular',290]]},
+{id:'hw',cat:'Sides',name:'Hot Wings Deal',desc:'Spicy hot wings, crispy outside juicy inside.',img:'images/wings.jpg',sizes:[['5 Pc.',300],['10 Pc.',600]]},
+{id:'ng',cat:'Sides',name:'Nuggets',desc:'Golden crispy chicken nuggets.',img:'images/nuggets.jpg',sizes:[['5 Pc.',220],['10 Pc.',400]]},
+{id:'sp',cat:'Pasta & Fries',name:'Special Pasta',desc:'Creamy special pasta, loaded chicken.',img:'images/pasta.jpg',sizes:[['Medium',580],['Large',790]]},
+{id:'lf',cat:'Pasta & Fries',name:'Loaded Fries',desc:'Fries loaded with sauce, cheese and chicken.',img:'images/fries.jpg',sizes:[['Medium',450],['Large',650]]},
+];
+const DEALS=[
+{id:'d1',cat:'Deals',name:'Student Deal',desc:'1 Small Pizza (special flavour, extra topping) + 1 Zinger Burger + 1 Chicken Shawarma + 1 Ltr Drink.',img:'images/deal.jpg',sizes:[['Deal',890]]},
+{id:'d2',cat:'Deals',name:'Special Deal',desc:'1 Medium Pizza Special + 1 Zinger Burger + 1 Shawarma + 1.5 Ltr Cold Drink. Pizza with extra topping.',img:'images/deal.jpg',sizes:[['Deal',1330]]},
+{id:'d3',cat:'Deals',name:'Zinger Deal',desc:'6 Zinger Burgers + 1.5 Ltr Drink. Perfect for friends.',img:'images/burger.jpg',sizes:[['Deal',1690]]},
+{id:'d4',cat:'Deals',name:'Golden Deal',desc:'1 Pizza Viza Special Large + 1 Zinger Burger + 4 Chicken Shawarma + 1.5 Ltr Cold Drink. Extra topping pizza.',img:'images/deal.jpg',sizes:[['Deal',1950]]},
+{id:'d5',cat:'Deals',name:'Big Deal',desc:'2 Medium Pizza Special + 10 Hot Wings + 1 Zinger Burger + 1.5 Ltr Cold Drink.',img:'images/deal.jpg',sizes:[['Deal',2250]]},
+{id:'d6',cat:'Deals',name:'Friday & Sunday Offer',desc:'4 Pizzas deal — 4 Small Rs.1150 · 4 Medium Rs.2100 · 4 Large Rs.3200.',img:'images/hero-pizza.jpg',sizes:[['4 Small',1150],['4 Medium',2100],['4 Large',3200]]},
+{id:'d7',cat:'Deals',name:'Mid Night Deal',desc:'1 Large Pizza + 1 Ltr Drink. Late night hunger solved.',img:'images/pizza2.jpg',sizes:[['Deal',950]]},
+];
+const ALL=[...MENU,...DEALS];
+let cat='All',cart=JSON.parse(localStorage.getItem('pvh_cart')||'[]'),loc='';
+const cats=['All',...new Set(MENU.map(x=>x.cat))];
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function card(x){return `<div class="card"><img src="${x.img}" alt="${x.name}"><div class="b"><h3>${x.name}</h3><p>${x.desc}</p><div class="row"><span class="price">Rs. ${x.sizes[0][1]}</span><button class="add" onclick="detail('${x.id}')">View &amp; Add</button></div></div></div>`}
+function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<button class="cat ${c===cat?'on':''}" onclick="cat='${c}';renderCats();renderMenu()">${c}</button>`).join('')}
+function renderMenu(){document.getElementById('grid').innerHTML=MENU.filter(x=>cat==='All'||x.cat===cat).map(card).join('')}
+document.getElementById('dealGrid').innerHTML=DEALS.map(card).join('');
+let cur=null,curSize=0;
+function detail(id){cur=ALL.find(x=>x.id===id);curSize=0;drawDetail();document.getElementById('modal').classList.add('open')}
+function drawDetail(){document.getElementById('mbox').innerHTML=`<img src="${cur.img}"><div class="b">
+<button class="x" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+<span class="badge">${cur.cat}</span><h3 style="font-size:26px;margin:12px 0 6px">${cur.name}</h3><p style="color:#666;line-height:1.6">${cur.desc}</p>
+<p style="margin-top:14px;font-weight:800">Choose Size</p><div class="size">${cur.sizes.map((s,i)=>`<button class="${i===curSize?'on':''}" onclick="curSize=${i};drawDetail()">${s[0]} — Rs. ${s[1]}</button>`).join('')}</div>
+<div class="row"><span class="price" style="font-size:24px">Rs. ${cur.sizes[curSize][1]}</span>
+<button class="add" style="padding:14px 24px" onclick="addCart()">Add to Cart</button></div>
+<p style="font-size:12px;color:#888;margin-top:12px">Home delivery in 45 minutes · Queen Road, Sargodha · 0300-6556940</p></div>`}
+function addCart(){const s=cur.sizes[curSize],key=cur.id+'_'+s[0];const f=cart.find(x=>x.key===key);
+if(f)f.qty++;else cart.push({key,name:cur.name,size:s[0],price:s[1],qty:1});
+saveCart();document.getElementById('modal').classList.remove('open');toast(cur.name+' added to cart')}
+function saveCart(){localStorage.setItem('pvh_cart',JSON.stringify(cart));
+document.getElementById('cc').textContent=cart.reduce((a,x)=>a+x.qty,0);
+document.getElementById('ct').textContent=cart.reduce((a,x)=>a+x.qty*x.price,0);
+document.getElementById('total').textContent=cart.reduce((a,x)=>a+x.qty*x.price,0);
+document.getElementById('cartItems').innerHTML=cart.length?cart.map((x,i)=>`<div class="ci"><div><b>${x.name}</b><br><small>${x.size} · Rs. ${x.price}</small></div>
+<div class="qty"><button onclick="chg(${i},-1)">−</button> ${x.qty} <button onclick="chg(${i},1)">+</button></div><b>Rs. ${x.qty*x.price}</b></div>`).join(''):'<p style="color:#888">Cart is empty. Add something tasty from the menu.</p>'}
+function chg(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);saveCart()}
+function openCart(){saveCart();document.getElementById('drawer').classList.add('open')}
+function closeCart(){document.getElementById('drawer').classList.remove('open')}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+function getLoc(){navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{loc=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;document.getElementById('locmsg').textContent='Live location attached.'},()=>toast('Location permission denied')):toast('Location not supported')}
+function placeOrder(){const n=cname.value.trim(),ph=cphone.value.trim(),ad=caddr.value.trim();
+if(!cart.length)return toast('Cart is empty');if(!n||!ph||!ad)return toast('Name, number and address required');
+const total=cart.reduce((a,x)=>a+x.qty*x.price,0),id='PVH'+Date.now().toString().slice(-6);
+const order={id,name:n,phone:ph,address:ad,loc,items:cart,total,status:'Pending',time:new Date().toLocaleString()};
+const orders=JSON.parse(localStorage.getItem('pvh_orders')||'[]');orders.unshift(order);localStorage.setItem('pvh_orders',JSON.stringify(orders));
+let msg=`*New Order — Pizza Viza Hut*\nOrder ID: ${id}\nName: ${n}\nPhone: ${ph}\nAddress: ${ad}\n${loc?'Location: '+loc+'\n':''}\nItems:\n`+cart.map(x=>`• ${x.name} (${x.size}) x${x.qty} = Rs. ${x.qty*x.price}`).join('\n')+`\n\n*Total: Rs. ${total}*`;
+cart=[];saveCart();closeCart();renderOrders();toast('Order placed — opening WhatsApp');
+window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');scrollToId('myorders')}
+function renderOrders(){const o=JSON.parse(localStorage.getItem('pvh_orders')||'[]');
+document.getElementById('orders').innerHTML=o.length?o.map(x=>`<div class="box" style="margin-bottom:12px"><div class="row"><b>${x.id}</b><span class="badge">${x.status}</span></div>
+<p style="color:#666;margin:8px 0">${x.items.map(i=>i.name+' ('+i.size+') x'+i.qty).join(', ')}</p>
+<div class="row"><span>${x.time}</span><b>Rs. ${x.total}</b></div></div>`).join(''):'<p style="color:#888">No orders yet on this phone.</p>'}
+renderCats();renderMenu();saveCart();renderOrders();
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.target.classList.remove('open')};
+</script></body></html>

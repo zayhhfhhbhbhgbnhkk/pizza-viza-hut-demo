@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizza Viza Hut — Admin</title><style>*{box-sizing:border-box;font-family:system-ui,Arial}body{background:#fff8f0;margin:0;padding:20px}
+.wrap{max-width:900px;margin:auto}h1{color:#7f1d1d}.box{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 6px 24px #0001}
+button{border:0;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer;margin:4px}
+.p{background:#fef3c7}.a{background:#dcfce7}.pr{background:#dbeafe}input{padding:13px;border:1.5px solid #ddd;border-radius:12px;width:100%;max-width:320px}
+.badge{background:#facc15;padding:5px 12px;border-radius:999px;font-weight:900;font-size:12px}</style></head><body><div class="wrap">
+<div id="login"><h1>Pizza Viza Hut — Admin</h1><p>Enter admin PIN to see live orders.</p>
+<input id="pin" type="password" placeholder="Admin PIN"><button class="a" onclick="login()">Open Admin</button>
+<p style="color:#888;font-size:13px">Demo PIN is shared by Musa Store with the owner only.</p></div>
+<div id="panel" style="display:none"><h1>Live Orders</h1><p>Pending → Approved → Processing. Orders placed on this device appear here in demo; final version syncs all phones.</p><div id="list"></div></div>
+</div><script>
+function login(){if(pin.value!=='1234')return alert('Wrong PIN');loginDiv()}
+function loginDiv(){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';render()}
+function render(){const o=JSON.parse(localStorage.getItem('pvh_orders')||'[]');
+document.getElementById('list').innerHTML=o.length?o.map((x,i)=>`<div class="box"><b>${x.id}</b> <span class="badge">${x.status}</span>
+<p>${x.name} · ${x.phone}<br>${x.address}${x.loc?'<br><a href="'+x.loc+'" target="_blank">Live location</a>':''}</p>
+<p>${x.items.map(j=>j.name+' ('+j.size+') x'+j.qty).join(', ')}</p><b>Total Rs. ${x.total}</b> · ${x.time}<br>
+<button class="p" onclick="set(${i},'Pending')">Pending</button><button class="a" onclick="set(${i},'Approved')">Approved</button><button class="pr" onclick="set(${i},'Processing')">Processing</button>
+<a href="https://wa.me/${x.phone.replace(/\D/g,'').replace(/^0/,'92')}" target="_blank"><button>WhatsApp Customer</button></a></div>`).join(''):'<div class="box">No orders yet.</div>'}
+function set(i,s){const o=JSON.parse(localStorage.getItem('pvh_orders')||'[]');o[i].status=s;localStorage.setItem('pvh_orders',JSON.stringify(o));render()}
+</script></body></html>
